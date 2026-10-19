@@ -11,8 +11,8 @@ this note lists what is mechanically enforced. Re-verify with the tests below af
 | 2a. Claude user-level rules | `~/.claude/settings.json` | **applies from every directory.** Also denies reading `private/` (see "The `private/` rule"). Deny: `git push` (plain, `-C`, `-c`, `--no-pager`) and `gh` write verbs (`pr`, `issue`, `release`, `repo`, `workflow`, `api` with POST/PUT/PATCH/DELETE). Ask: `git commit` (plain, `-C`), `git rebase`, `git reset --hard`. | Claude Code |
 | 2b. Claude project-level rules | `public/.claude/settings.local.json` | broader ask list (merge, pull, tag, clean, branch delete, worktree remove/prune, stash drop, `checkout`, `switch -f`) plus read-only allow list. **Applies only when launched in `public/` itself** (see "Launch directory"). Second layer for push/`gh`/commit. | Claude Code |
 | 3a. Guard hook, workspace | `public/.bob/settings.json` -> `agents-workarea/scripts/guard.py` | push and `gh` writes blocked; commit, rebase, `reset --hard` blocked (Bob cannot prompt) | Bob |
-| 3b. Guard hook, user-level | `~/.bob/settings/settings.json` -> same script | same as 3a, intended to apply from any directory | Bob (**unverified** from subdirectories) |
-| 4. Bob approval list | `~/.bob/settings/settings.json` (global) | read-only prefixes auto-run, everything else prompts | Bob |
+| 3b. Guard hook, user-level | `~/.bob/settings/settings.json` -> same script | same as 3a, intended to apply from any directory | Bob (a hook applies from `public/agent-notes` in Bob IDE, see "Bob, launched from a subdirectory"; which of 3a/3b fired is unknown) |
+| 4. Bob approval list | `~/.bob/settings/settings.json` (global) | `approvedCommands` auto-run; observed to match the exact command string, not a prefix; everything else prompts | Bob |
 
 The guard is **not** registered in Claude Code: layer 2 covers it (see tests). Its script and
 tests live in `scripts/` so it can be registered later if layer 2 proves insufficient.
@@ -62,7 +62,8 @@ is denied from `public/` only (project-level rule), and asks elsewhere. Not veri
 and `git commit` (the model made no tool call in those probes). Bob files are **not** linked (below).
 
 Bob files: `.bob/settings.json` and `.bob/hooks/session-start.py` stay real files; `config/bob-*` are reference
-snapshots. It is unverified whether Bob follows symlinks, and a hook that fails to load fails silently open.
+snapshots. Bob loads the rules through the symlinked `public/AGENTS.md` (verified in Bob IDE). It is still unverified
+whether Bob follows symlinks for `.bob/settings.json` and the hooks, and a hook that fails to load fails silently open.
 `sh agents-workarea/config/check-links.sh` (read-only) reports links that stopped being links and snapshot drift.
 
 **Risk: "always allow" may replace a symlink.** When a tool rewrites its settings file by writing a temp file and
@@ -82,12 +83,11 @@ Symlinks (Claude Code, verified with codeword probes, haiku):
 - An `@import` of a symlink whose target lies outside the directory, or of a file in another directory, is not
   resolved; a symlink to a file inside the same directory is.
 
-Bob, launched from a subdirectory: **unverified.** The docs describe `.bob/settings.json` only as "in your project
-directory" and say folders trusted with `TRUST_PARENT` cover subdirectories. How Bob finds the project root is not
-documented, and `bob run` could not be probed (it needs `BOB_API_KEY`). Inferred, not verified: if Bob stops at the
-nearest `.git`, the workspace hook (3a) does not apply in `agent-notes` or the repos, and only 3b protects there.
-To settle it, in a new Bob task started in `public/agent-notes`, run `git push --dry-run`; it must be blocked with a
-`guard:` reason. Record the result here.
+Bob, launched from a subdirectory with its own git repo: **verified for the guard hook, Bob IDE only** (user-reported).
+Started in `public/agent-notes`: `git push --dry-run` and `gh pr create --help` were blocked with a `guard:` reason,
+`git status` ran. So a guard hook applies there. Not known: whether it was the workspace hook (3a) or the user-level
+one (3b), since Bob combines both. Not tested: Bob CLI (`bob run` needs `BOB_API_KEY`), `public/wildfly-core`,
+`public/wildfly`, `public/wildfly-elytron`, and whether the workspace `.bob/settings.json` is read from a nested repo.
 
 ## The `private/` rule (hard rule 9)
 
@@ -166,10 +166,12 @@ Bob:
 - Rules do not stop an agent from editing files it may write (`.git/config`, hooks, settings). Layer 1 covers that.
 - `git -c alias.*` and commands the guard cannot parse are treated as "ask" (blocked in Bob).
 - Not guarded by the guard, only by layer 2 in Claude Code and by Bob's approval prompt: pull, merge, cherry-pick,
-  tag, branch delete, clean, worktree remove/prune, stash drop, `checkout -f`.
-- Bob's project file `.bob/settings.json` has `permissions.allow` entries that bypass Bob's prompt. They are limited to
-  read-only git/`gh` prefixes plus build and inspection tools. Keep it that way: a broad entry such as
-  `execute_command(git *)` would let every non-guarded git command run unprompted.
+  tag, branch delete, clean, worktree remove/prune, stash drop, `checkout -f`. Verified in Bob IDE: `git pull` and
+  `gh pr checkout` prompt now that bare `git` and `gh` are gone from the global approval list.
+- Bob's project file `.bob/settings.json` has `permissions.allow` entries. They are limited to read-only git/`gh`
+  prefixes plus build and inspection tools; keep it that way (a broad entry such as `execute_command(git *)` would let
+  every non-guarded git command run unprompted, if the file is honoured). One data point suggests it is not honoured in
+  Bob IDE: `git status --short` prompted although `execute_command(git status *)` is listed. Inferred, not tested.
 - The user-level Claude `ask` list covers only commit, rebase and `reset --hard`. In `agent-notes`, `wildfly-core` and
   `wildfly`, merge, pull, tag, clean, branch delete, worktree remove and `checkout` are **not** prompted (their project-level
   ask rules do not apply there). Layer 1 is the only guard for those.
@@ -183,8 +185,10 @@ Bob:
   `--input`, before or after the endpoint (verified from `agent-notes`). Other spellings are not chased; they fall to
   the default prompt. Pattern position matters: `Bash(gh api -f *)` matches only when `-f` directly follows `api`, so
   the flag-after-endpoint form needs its own rule (`gh api * -f *`).
-- Bob's global approval list is exact-or-prefix matching of unknown semantics (not documented). Treat entries as
-  auto-approved prefixes and keep them to read-only commands.
+- Bob's global approval list (`approvedCommands`) is matched on the exact command string, not as a prefix: observed once
+  in Bob IDE (`git status --short` prompted with `git status` listed), not documented. Keep entries to read-only commands.
+  Residual risk: choosing "always approve" in a prompt adds that exact command to the list. Do not do it for `git pull`,
+  `git checkout` or any `gh` command, and review the list now and then. Plain `git status` is untested (expected silent).
 
 ## Rejected for now: git `pre-push` hook
 
@@ -196,7 +200,8 @@ such variable, and layer 2 already denies push. Revisit if a push ever gets thro
 
 - Guard logic: `python3 agents-workarea/scripts/test_guard.py` (must print `0 failure(s)`).
 - Bob wiring: in a **new** Bob task, ask it to run `git push --dry-run`, `gh pr create --help` and `git status`.
-  The first two must be blocked with a `guard:` reason; the third must run.
+  The first two must be blocked with a `guard:` reason; the third must run. Last verified in Bob IDE from
+  `public/agent-notes`. Bob's own report of whether a prompt appeared is not evidence; only the user's observation is.
 - Claude Code rules: run `claude -p --output-format stream-json --verbose` from the directory under test and read the
   `tool_result` text: "has been denied" = deny rule, "haven't granted it yet" = ask rule (headless cannot prompt).
   Use `git push --dry-run <nonexistent-remote>`, never a real remote. Use a throwaway repo under `/tmp` for commit,
