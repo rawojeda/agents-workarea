@@ -5,7 +5,7 @@ Read when: building, running tests, attaching a debugger, or a build fails.
 
 Read versions from the pom at use time (`grep` the property). Toolchain facts: [environment.md](../environment.md). Known failures: [lessons/known-errors.md](../lessons/known-errors.md).
 
-## Run from a worktree, never the base clone
+## Run in the base clone on a task branch (or worktree for parallel agents)
 
 See [multi-agent.md](multi-agent.md). Two agents installing the same SNAPSHOT clash in `~/.m2`.
 
@@ -53,5 +53,5 @@ Elytron specifics (verified in `pom.xml`):
 ## Gotchas
 
 - `timeout` does not exist on macOS; do not use it in commands.
-- Do not run `mvn install` from a base clone or from two worktrees at once.
+- Do not run `mvn install` concurrently from multiple tasks or working trees at once.
 - Do not leave build output, logs or notes untracked inside the upstream repos (hard rule 4).

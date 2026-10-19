@@ -13,7 +13,7 @@ Tags: `[VERIFIED]` checked directly · `[REPORTED]` someone said it · `[INFERRE
 | Jira / PR | |
 | Branch | |
 | Base | |
-| Worktree | `worktrees/<repo>/<item>` |
+| Worktree | (optional; e.g. `worktrees/<repo>/<item>` if parallel worktree used) |
 | Ports / local repo in use | |
 | Last updated by / when | |
 

@@ -8,7 +8,7 @@ Output is a draft for the user. Never post it (hard rule 1).
 ## Steps
 
 - [ ] Read `rules/review-rules.md` and `repo-notes/<repo>.md` (then that repo's CONTRIBUTING).
-- [ ] Get the code read-only: `gh pr view <n>`, `gh pr diff <n>`, `gh pr checks <n>`. To run it, make a worktree (see `guides/multi-agent.md`); do not check it out in a base clone.
+- [ ] Get the code read-only: `gh pr view <n>`, `gh pr diff <n>`, `gh pr checks <n>`. To run it, check it out on a task branch (or make a worktree if the base clone is already in use; see `guides/multi-agent.md`); verify `git status` first.
 - [ ] Read the linked Jira issue; confirm the PR does what it asks, and nothing else.
 - [ ] Check the repo's conventions: Jira key in title and commit messages, Jira link in description, commit scope, checkstyle.
 - [ ] Check tests against `guides/testing-standards.md`; confirm they fail without the fix.

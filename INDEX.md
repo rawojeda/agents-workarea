@@ -5,6 +5,7 @@ Private, local-only workspace for agent notes and work tracking. Not part of any
 ## Work items
 
 One row per item. Path is `work-items/<area>/<item>/HANDOFF.md`. Update the row when status changes.
+Single writer per repo: the active owner for a given `Repo` has exclusive write access; other agents may read, review or investigate but not edit that repo.
 
 | Area | Item | Repo | Branch / worktree | Status | Owner | Handoff |
 |------|------|------|-------------------|--------|-------|---------|

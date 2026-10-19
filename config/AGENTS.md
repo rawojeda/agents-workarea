@@ -12,7 +12,7 @@ Tool-agnostic instructions for every agent working in this workspace (the direct
    Never amend, rebase, reset or force-anything without the same approval.
 3. **Check before committing.** Read the repo's CONTRIBUTING (via `agents-workarea/repo-notes/<repo>.md`) and `agents-workarea/rules/review-rules.md`. Report anything the change violates.
 4. **Do not touch tracked upstream files outside the task.** Never leave untracked helper files, notes or logs inside `wildfly/`, `wildfly-core/` or `wildfly-elytron/`. Notes go in `agents-workarea/`.
-5. **Edit only in a worktree.** The base clones are read-only for agents (see Worktrees).
+5. **Edit on a task branch in the base clone.** Agents edit directly in the base clones (`wildfly-elytron/`, `wildfly-core/`, `wildfly/`) on a task branch, never on the default branch (`2.x` / `main`). Before the first edit: check `git status` and the current branch; if there are uncommitted changes that are not part of this task, stop and ask. Create the branch from `upstream/<base-branch>` with `git switch -c <TICKET-description>`. Never stash, reset or discard changes without approval.
 6. **Privacy.** `agents-workarea/` is private and has no remote. Do not copy its content into upstream commits, PRs, Jira or chat channels. Never write embargoed vulnerability or private-product details into any file here.
 7. **Verify, do not copy.** Versions, JDKs, ports and property names are read from the poms and `agents-workarea/environment.md` at the time they are needed. Do not hardcode them in notes.
 8. **Report uncertainty.** Tag claims in handoffs and reviews as `[VERIFIED]` (checked directly), `[REPORTED]` (someone said it) or `[INFERRED]`.
@@ -26,10 +26,10 @@ wildfly-elytron  ->  wildfly-core  ->  wildfly      (each depends on the one bef
 
 | Path | What | Agent access |
 |------|------|--------------|
-| `wildfly-elytron/` | Security framework. Default branch is `2.x`, not `main`. | read-only base clone |
-| `wildfly-core/` | Core runtime, contains the `elytron` subsystem. | read-only base clone |
-| `wildfly/` | Full application server. | read-only base clone |
-| `worktrees/<repo>/<item>/` | One git worktree per task, created on demand. | read-write |
+| `wildfly-elytron/` | Security framework. Default branch is `2.x`, not `main`. | read-write on a task branch; one writing agent per repo at a time |
+| `wildfly-core/` | Core runtime, contains the `elytron` subsystem. | read-write on a task branch; one writing agent per repo at a time |
+| `wildfly/` | Full application server. | read-write on a task branch; one writing agent per repo at a time |
+| `worktrees/<repo>/<item>/` | Worktrees for parallel agents editing the same repo. | read-write (exception) |
 | `agents-workarea/` | Private notes, rules, work items. Own local git repo. | read-write |
 | `agent-notes/` | Shared team repo. Read-only; do not edit or commit. Start at `agent-notes/INDEX.md`. | read-only |
 | `usefullRepos/` | Third-party reference clones. | read-only |
@@ -57,16 +57,19 @@ The wildfly-elytron-worktree/ directory and `usefullRepos/wildfly-mpjwt-wt` are 
 ## Work items
 
 - Each task lives in `agents-workarea/work-items/<area>/<item>/HANDOFF.md`, created from `agents-workarea/templates/HANDOFF.md`.
-- The `HANDOFF.md` is **living**: update it during the work (status, decisions, next steps, branch and worktree, useful commands, links), not only at the end.
-- **Single writer:** the `Owner` named in the file edits it. Other agents append to its "Notes from other agents" section only.
+- The `HANDOFF.md` is **living**: update it during the work (status, decisions, next steps, repo and branch, useful commands, links), not only at the end.
+- **Single writer per work item:** the `Owner` named in the file edits it. Other agents append to its "Notes from other agents" section only.
+- **Single writer per repo:** each active work item records its target repository and branch in `HANDOFF.md` and in the `INDEX.md` row (`Repo` and `Branch / worktree`). Only the assigned writer may edit files in that repo. Other agents may read, review or investigate but not edit that repo.
 - Keep the `INDEX.md` work-item row in sync with the handoff.
+- At the end of a task, the agent leaves changes uncommitted (or proposes commits per hard rule 2) and reports the output of `git status` and `git diff --stat`.
 - Work items and handoffs must not contain customer names, internal Jira keys (e.g. `EAP7-*`), private keys or third-party emails. Use placeholders such as `<customer>`, `<internal-key>`, `<email>`.
 
 ## Worktrees and parallel agents
 
-- Never share a working tree between agents. Create one: `git -C <repo> worktree add ../worktrees/<repo>/<item> -b <branch> upstream/<base-branch>`, then record it in the handoff.
+- Worktrees are the exception, used only when a second agent must edit the same repo in parallel: `git -C <repo> worktree add ../worktrees/<repo>/<item> -b <branch> upstream/<base-branch>`. Record it in the handoff.
+- Never share a working tree or task branch between agents.
 - Do not run `git worktree prune/remove` or delete branches without approval.
-- **Maven SNAPSHOTs are global:** `mvn install` from two worktrees overwrites the same artifact in `~/.m2`. Only one agent installs a given SNAPSHOT at a time, or use a separate `-Dmaven.repo.local` per item.
+- **Maven SNAPSHOTs are global:** `mvn install` from two working trees overwrites the same artifact in `~/.m2`. Only one agent installs a given SNAPSHOT at a time, or use a separate `-Dmaven.repo.local` per item.
 - **Ports are global:** debug and HTTP ports collide between agents. Record the port you use in the handoff.
 
 ## Commit and PR conventions
@@ -86,4 +89,3 @@ Replies and drafts for the user are short and direct. For PR, Slack or Zulip tex
 
 - `CLAUDE.md` is a symlink to this file, so Claude Code loads the full text from any launch directory (an `@import` is not resolved from nested repos).
 - Permission rules in `.claude/settings.local.json` and `~/.claude/settings.json` back the hard rules; they are not a substitute for them. See `agents-workarea/guides/enforcement.md`.
-- Skills and slash commands are not yet defined for this setup.
