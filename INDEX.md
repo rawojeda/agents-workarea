@@ -1,0 +1,44 @@
+# agents-workarea — Index
+
+Private, local-only workspace for agent notes and work tracking. Not part of any upstream repo.
+
+## Work items
+
+One row per item. Path is `work-items/<area>/<item>/HANDOFF.md`. Update the row when status changes.
+
+| Area | Item | Repo | Branch / worktree | Status | Owner | Handoff |
+|------|------|------|-------------------|--------|-------|---------|
+|      |      |      |                   |        |       |         |
+
+Status values: `planned`, `active`, `blocked`, `in-review`, `done` (then move to `archive/`).
+
+## Rules and lessons (read before acting)
+
+| File | Read when |
+|------|-----------|
+| [rules/review-rules.md](rules/review-rules.md) | Before preparing any commit or PR |
+| [rules/comments-style.md](rules/comments-style.md) | Before drafting any PR, Slack or Zulip reply |
+| [lessons/known-errors.md](lessons/known-errors.md) | Investigating a build, test or tooling failure |
+| [lessons/lessons-inbox.md](lessons/lessons-inbox.md) | Proposing a new rule (propose only) |
+
+## Guides
+
+| File | Read when |
+|------|-----------|
+| [guides/enforcement.md](guides/enforcement.md) | Changing permissions or hooks; asking why a command was blocked |
+| [guides/multi-agent.md](guides/multi-agent.md) | Starting, handing off or parallelizing work |
+| [guides/testing-standards.md](guides/testing-standards.md) | Writing or reviewing tests |
+| [guides/build-and-debug.md](guides/build-and-debug.md) | Building, running tests, debugging |
+| [guides/playbooks/pr-review.md](guides/playbooks/pr-review.md) | Reviewing a PR |
+| [guides/playbooks/new-ticket.md](guides/playbooks/new-ticket.md) | Starting a new ticket |
+| [guides/playbooks/feature-study.md](guides/playbooks/feature-study.md) | Studying how a feature works |
+
+## Reference
+
+| Path | Content |
+|------|---------|
+| [environment.md](environment.md) | Verified local toolchain facts |
+| `repo-notes/<repo>.md` | Per-repo pointers to CONTRIBUTING and verified gotchas |
+| `knowledge/<area>/` | Durable learnings that outlive a work item |
+| `templates/` | HANDOFF and other templates |
+| `archive/` | Closed work items, paths preserved |
