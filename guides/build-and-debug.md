@@ -47,6 +47,7 @@ Elytron specifics (verified in `pom.xml`):
 
 - `wildfly-core` and `wildfly`: `-Djpda` adds a JDWP agent to surefire. The poms set `suspend=y` and a fixed port (read it from the `surefire.jpda.args` property). Surefire then waits for a debugger.
 - `wildfly-elytron`: no `jpda` profile. Unverified alternative: `-Dmaven.surefire.debug`.
+- Debugging a running server, building WildFly from source, or overriding component versions: `agent-notes/reproducer-development/wildfly-development-workflow.md`. Its ports and versions are examples; use your own port (see [multi-agent.md](multi-agent.md)) and read versions from the poms.
 - **Port collision:** the port is global. Before using it, check it is free (`lsof -i :<port>`), and record it in the work item's HANDOFF.
 
 ## Gotchas

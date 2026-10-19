@@ -1,0 +1,69 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:www.rfc-editor.org)",
+      "execute_command(git diff *)",
+      "execute_command(git diff)",
+      "execute_command(git log *)",
+      "execute_command(git log)",
+      "execute_command(git rev-parse *)",
+      "execute_command(git show *)",
+      "execute_command(git status *)",
+      "execute_command(git status)",
+      "execute_command(git branch --list *)",
+      "execute_command(git branch -a *)",
+      "execute_command(git branch -vv *)",
+      "execute_command(git fetch *)",
+      "execute_command(git blame *)",
+      "execute_command(git ls-files *)",
+      "execute_command(git merge-base *)",
+      "execute_command(git rev-list *)",
+      "execute_command(git worktree list *)",
+      "execute_command(gh pr view *)",
+      "execute_command(gh pr diff *)",
+      "execute_command(gh pr checks *)",
+      "execute_command(gh pr list *)",
+      "execute_command(mvn *)",
+      "execute_command(./mvnw *)",
+      "execute_command(java *)",
+      "execute_command(javap *)",
+      "execute_command(javac *)",
+      "execute_command(jar *)",
+      "execute_command(unzip *)",
+      "execute_command(grep *)",
+      "execute_command(sort *)",
+      "execute_command(cat *)",
+      "execute_command(perl *)",
+      "execute_command(python3 *)",
+      "execute_command(ls *)",
+      "execute_command(find *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^startup$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .bob/hooks/session-start.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^execute_command$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c '[ -f \"$0\" ] || exit 0; exec python3 \"$0\"' /Users/raulojedarobles/git-jboss/public/agents-workarea/scripts/guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -17,6 +17,8 @@ Everything below was read from the machine or a pom. Anything else is marked "un
 | `~/.m2/settings.xml` | does not exist | `ls ~/.m2/settings.xml` |
 | `gh` | installed | `gh --version` |
 | `timeout` | not available (macOS) | `which timeout` |
+| `ss` | not available. The `agent-notes` reproducer scripts use `ss -tlnp` for port checks; they fail here. | `which ss` |
+| `lsof` | available; use it for port checks, e.g. `lsof -nP -iTCP:<port> -sTCP:LISTEN` | `which lsof` |
 | Python | `python3` available; used by hooks and `scripts/` | `which python3` |
 
 Consequence: the Semeru/OpenJ9 variants named in the Elytron README and `toolchains.xml.template` cannot be run here (verified: no Semeru toolchain entry).
@@ -43,6 +45,15 @@ Details and flags: [guides/build-and-debug.md](guides/build-and-debug.md).
 ### Bob approval-matching test results
 
 _Not yet reported._
+
+## Keeping `agent-notes` fresh (the user does this; agents never fetch or pull there)
+
+```
+git -C agent-notes fetch && git -C agent-notes log --oneline HEAD..origin/main
+git -C agent-notes pull --ff-only
+```
+
+Agents check a guide's age with `git -C agent-notes log -1 --format=%ad -- <file>`.
 
 ## Unverified
 

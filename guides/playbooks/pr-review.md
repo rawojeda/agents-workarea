@@ -12,6 +12,7 @@ Output is a draft for the user. Never post it (hard rule 1).
 - [ ] Read the linked Jira issue; confirm the PR does what it asks, and nothing else.
 - [ ] Check the repo's conventions: Jira key in title and commit messages, Jira link in description, commit scope, checkstyle.
 - [ ] Check tests against `guides/testing-standards.md`; confirm they fail without the fix.
+- [ ] PR touches a management model or XML schema: apply the "PR Review Guidelines" in `agent-notes/feature-development/management-model-version-bump-guide.md` and `schema-version-bump-guide.md`, and the "Review Checklist for AI Agents" in `subsystem-schema-test-requirements.md`.
 - [ ] Check the change in the dependency chain: does it need a matching change in `wildfly-core` or `wildfly`?
 - [ ] Build or run tests if the claim depends on it; tag findings `[VERIFIED]`, `[INFERRED]`.
 - [ ] Draft comments in the user's style (`rules/comments-style.md`).

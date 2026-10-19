@@ -8,6 +8,7 @@ Read when: the user gives you a ticket key to implement or investigate.
 - [ ] Read `INDEX.md`: does a work item already exist? If so, continue from its `HANDOFF.md`.
 - [ ] Read the Jira issue (read-only). Note the repo, affected component and acceptance criteria. If it is unclear, ask the user.
 - [ ] Read `repo-notes/<repo>.md` and `rules/review-rules.md`.
+- [ ] If the change touches a subsystem's management model or XML schema: read `agent-notes/INDEX.md`, then its `management-model-version-bump-guide.md`, `schema-version-bump-guide.md` and `feature-implementation-guide.md`. Run the read-only "is a bump needed" check. Draft the Zulip post and any bump-branch publishing for the user; never post or push.
 - [ ] Create the work item: copy `templates/HANDOFF.md` to `work-items/<area>/<KEY>-<slug>/HANDOFF.md`; add the `INDEX.md` row.
 - [ ] Create a worktree from the up-to-date upstream base branch (`guides/multi-agent.md`). Record branch, path and base in the HANDOFF.
 - [ ] Reproduce first: write a failing test or a minimal reproducer. Record the exact command in the HANDOFF.

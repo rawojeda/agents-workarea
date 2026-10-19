@@ -33,6 +33,10 @@ Test observable behaviour through the public API. Do not use reflection to read 
 
 `wildfly-elytron/credential/store/src/test/java/org/wildfly/security/credential/store/KeystorePasswordStoreTest.java` uses `getDeclaredField("spi")` with `setAccessible(true)` (around lines 542–550). Existing code is not a licence to copy the pattern; do not extend it in new tests.
 
+## Subsystem schema tests
+
+Parse/marshal tests for subsystem XML (expression coverage, element ordering, stability levels): `agent-notes/feature-development/subsystem-schema-test-requirements.md`. It adds to the rules above; it does not replace them.
+
 ## Frameworks (verified: used in `tests/base`)
 
 JUnit, JMockit, OkHttp `mockwebserver`. Follow what the module already uses; do not add a new test library without asking.

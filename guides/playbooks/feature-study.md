@@ -7,6 +7,7 @@ Read when: asked "how does X work" across one or more repos.
 
 - [ ] Check `knowledge/<area>/` and `agent-notes/INDEX.md` for an existing write-up. Reuse it, but re-verify anything you rely on.
 - [ ] Create a work item (`templates/HANDOFF.md`) if the study will take more than one session.
+- [ ] Topic-specific guides in `agent-notes`: Jakarta EE Security / Soteria -> `reproducer-development/jakarta-ee-security-patterns.md`; management model, schema or stability levels -> the two version-bump guides.
 - [ ] Find the entry points: public API first, then the implementation, then the config or subsystem wiring.
 - [ ] Follow the dependency chain: `wildfly-elytron` -> `wildfly-core` (`elytron/` subsystem) -> `wildfly`.
 - [ ] Read tests as documentation of intended behaviour.

@@ -26,6 +26,7 @@ Status values: `planned`, `active`, `blocked`, `in-review`, `done` (then move to
 | File | Read when |
 |------|-----------|
 | [guides/enforcement.md](guides/enforcement.md) | Changing permissions or hooks; asking why a command was blocked |
+| [config/README.md](config/README.md) | Which `public/` files are symlinks or snapshots; recreate or roll back; `check-links.sh` |
 | [guides/multi-agent.md](guides/multi-agent.md) | Starting, handing off or parallelizing work |
 | [guides/testing-standards.md](guides/testing-standards.md) | Writing or reviewing tests |
 | [guides/build-and-debug.md](guides/build-and-debug.md) | Building, running tests, debugging |

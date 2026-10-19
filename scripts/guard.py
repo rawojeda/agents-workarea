@@ -3,6 +3,7 @@
 
 Enforces the hard rules of AGENTS.md on shell commands. Deliberately small:
   - DENY: git push (any form), GitHub writes (gh pr/issue/... write verbs, gh api writes)
+  - DENY: any command whose text mentions the user's private area (PRIVATE_AREA below)
   - ASK : git commit, git rebase, git reset --hard
 
 Normalization (so the rules above cannot be dodged by syntax): git global options
@@ -16,7 +17,9 @@ Input: PreToolUse JSON on stdin. Output:
            Bob hooks cannot prompt -> blocked (BOB_ASK_BEHAVIOR = "deny")
 
 Limits: parses command text only. It cannot see git/gh calls hidden inside scripts,
-interpreters (python -c, node -e) or other tools (curl to the GitHub API).
+interpreters (python -c, node -e) or other tools (curl to the GitHub API). The private-area
+check is a plain substring match: it misses relative paths (cd ~/git-jboss && ls priv*), and it
+also blocks harmless commands that merely mention the path (e.g. grep for it in a doc).
 """
 import json
 import os
@@ -30,6 +33,9 @@ SHELL_TOOLS = {"Bash": "claude", "execute_command": "bob"}
 BOB_ASK_BEHAVIOR = "deny"
 
 DENY, ASK = "deny", "ask"
+
+# AGENTS.md hard rule 9. To work there on purpose, see guides/enforcement.md ("Lifting the private/ rule").
+PRIVATE_AREA = "git-jboss/private"
 
 SEPARATORS = re.compile(r"^[;|&()]+$")
 ENV_ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
@@ -67,6 +73,8 @@ WHY_PUSH = ("git push is human-only (AGENTS.md hard rule 1). "
             "Show the user what would be pushed; the user pushes.")
 WHY_GH = ("GitHub writes are human-only (AGENTS.md hard rule 1). "
           "Draft the text in chat or in the work item; the user publishes it.")
+WHY_PRIVATE = ("the user's private area is off limits (AGENTS.md hard rule 9). "
+               "Use a throwaway directory under /tmp; only the user can lift this.")
 
 
 def segments(cmd):
@@ -229,6 +237,9 @@ def main():
     cmd = (data.get("tool_input") or {}).get("command")
     if not tool or not isinstance(cmd, str):
         return 0
+    if PRIVATE_AREA in cmd:
+        sys.stderr.write("guard: " + WHY_PRIVATE + "\n")
+        return 2
     try:
         found = analyze(cmd)
     except Exception as exc:  # fail closed only when git/gh is involved
