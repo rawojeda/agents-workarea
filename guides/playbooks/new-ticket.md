@@ -17,3 +17,5 @@ Read when: the user gives you a ticket key to implement or investigate.
 - [ ] At the end of the task: leave changes uncommitted (or propose commits per hard rule 2; wait for approval) and report the output of `git status` and `git diff --stat`.
 - [ ] Draft the PR title and description (Jira key, Jira link) in the HANDOFF for the user to publish.
 - [ ] Set status `in-review`; update the `INDEX.md` row.
+
+Where things live in the repos: [knowledge/codebase-map.md](../../knowledge/codebase-map.md).

@@ -27,3 +27,5 @@ Output is a draft for the user. Never post it (hard rule 1).
 | Verified / not verified | what was run, what was only read |
 
 New review rules learned go to `lessons/lessons-inbox.md`.
+
+Where things live in the repos: [knowledge/codebase-map.md](../../knowledge/codebase-map.md).

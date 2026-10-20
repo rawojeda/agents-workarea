@@ -36,11 +36,22 @@ check_snapshot() {
     fi
 }
 
+# two files that must be identical (path relative to public/, path relative to config/)
+check_same() {
+    a="$PUB/$1"; b="$CFG/$2"
+    if [ ! -f "$a" ]; then echo "MISSING  $1"; status=1
+    elif [ ! -f "$b" ]; then echo "MISSING  config/$2"; status=1
+    elif cmp -s "$a" "$b"; then echo "OK       $1 == config/$2"
+    else echo "DIFFERS  $1 vs config/$2 (refresh the copy)"; status=1
+    fi
+}
+
 check_link AGENTS.md agents-workarea/config/AGENTS.md
 check_link CLAUDE.md AGENTS.md
 check_link .claude/settings.local.json ../agents-workarea/config/claude-settings.local.json
 check_snapshot bob-settings.json .bob/settings.json
 check_snapshot bob-session-start.py .bob/hooks/session-start.py
+check_same .claude/skills/feature-study/SKILL.md skills/feature-study/SKILL.md
 
 [ "$status" -eq 0 ] && echo "all good" || echo "attention needed"
 exit "$status"
