@@ -39,4 +39,20 @@ Status values: `proposed`, `accepted`, `rejected`, `applied`.
 - **Rule**: Create it when a second reproducer is built. Content would be a short checklist pointing to `agent-notes/reproducer-development/`; reproducers live in `work-items/<area>/<item>/reproducer/`; each agent uses its own ports; use `lsof`, not `ss`; no versions copied from the guide.
 - **Evidence**: no reproducer built yet in this workspace.
 
+### L-003 — Learn style from edits to drafts
+- **Status**: proposed
+- **Proposed by**: Claude
+- **Date**: 2026-10-20
+- **Target file**: `rules/comments-style.md`
+- **Rule**: When the user edits a comment, PR-text or commit-message draft the agent wrote, record the difference as a candidate style rule here instead of silently applying it once.
+- **Evidence**: set up while building `rules/comments-style.md` from GitHub history; no instance yet, rule is preparatory.
+
+### L-004 — Propose review rules through lessons inbox
+- **Status**: applied
+- **Proposed by**: Bob
+- **Date**: 2026-10-20
+- **Target file**: `lessons/lessons-inbox.md` / `rules/review-rules.md`
+- **Rule**: When a reviewer gives new feedback or guidelines are learned during task execution, the agent must propose a rule in `lessons/lessons-inbox.md` instead of editing `rules/review-rules.md` directly.
+- **Evidence**: Follows the existing learning loop guideline ("Add a rule only after the user accepts it (see `lessons/lessons-inbox.md`)").
+
 ---

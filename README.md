@@ -44,7 +44,7 @@ Full text in `config/AGENTS.md`. The short version:
 | `work-items/<area>/<item>/HANDOFF.md` | One folder per task, with a living handoff. |
 | `guides/` | Build and debug, testing standards, multi-agent protocol, enforcement, playbooks. |
 | `guides/playbooks/` | Short recipes per task type (PR review, new ticket, feature study). |
-| `rules/` | `review-rules.md` (rules learned from reviews), `comments-style.md` (my reply style). |
+| `rules/` | `review-rules.md` (rules learned), `comments-style.md` (my reply style). |
 | `lessons/` | `known-errors.md` (error -> cause -> fix) and `lessons-inbox.md` (proposals awaiting my decision). |
 | `repo-notes/` | One file per repo: pointer to its CONTRIBUTING plus verified gotchas. |
 | `environment.md` | Verified facts about this machine (JDKs, toolchains, tools). |

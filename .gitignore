@@ -1,6 +1,9 @@
 .DS_Store
 legacy/
 
+# raw material for distilling comment/commit style: never commit real comment text
+rules/style-samples/
+
 # reproducers: build output and credentials stay local
 work-items/**/reproducer/**/target/
 work-items/**/reproducer/**/*.jks

@@ -17,7 +17,7 @@ Status values: `planned`, `active`, `blocked`, `in-review`, `done` (then move to
 
 | File | Read when |
 |------|-----------|
-| [rules/review-rules.md](rules/review-rules.md) | Before preparing any commit or PR |
+| [rules/review-rules.md](rules/review-rules.md) | Before reviewing or preparing any commit or PR |
 | [rules/comments-style.md](rules/comments-style.md) | Before drafting any PR, Slack or Zulip reply |
 | [lessons/known-errors.md](lessons/known-errors.md) | Investigating a build, test or tooling failure |
 | [lessons/lessons-inbox.md](lessons/lessons-inbox.md) | Proposing a new rule (propose only) |
