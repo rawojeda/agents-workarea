@@ -52,6 +52,7 @@ check_link .claude/settings.local.json ../agents-workarea/config/claude-settings
 check_snapshot bob-settings.json .bob/settings.json
 check_snapshot bob-session-start.py .bob/hooks/session-start.py
 check_same .claude/skills/feature-study/SKILL.md skills/feature-study/SKILL.md
+check_same .claude/skills/pr-review/SKILL.md skills/pr-review/SKILL.md
 
 [ "$status" -eq 0 ] && echo "all good" || echo "attention needed"
 exit "$status"

@@ -58,6 +58,10 @@ git -C <repo> worktree add ../worktrees/<repo>/<item> -b <branch> upstream/<base
 | Debug and HTTP ports | Global to the machine. Ports written in guides (for example 8080, 5005, 8787 in `agent-notes`) are defaults, not reservations: each agent picks its own free port (`lsof -nP -iTCP:<port> -sTCP:LISTEN`), records it in the HANDOFF and releases it when done. |
 | `target/` dirs | Shared in the base clone (avoid concurrent builds in the same clone); separate per worktree when worktrees are used. |
 
+## Two agents reviewing the same PR
+
+Separate output folders (e.g. `PR<number>/claude/` and `PR<number>/bob/`), static by default: no builds, no test runs, no worktrees. If tests are needed, the user runs them or approves each step. SNAPSHOT and port rules from the Collisions table above apply.
+
 ## Conflict handling
 
 If two agents edited the same file, stop and tell the user. Do not merge or overwrite silently.
