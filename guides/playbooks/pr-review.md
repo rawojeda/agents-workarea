@@ -20,7 +20,8 @@ A user changes models by editing this table only.
 | Phase                     | Claude Code | Codex/GPT | Bob |
 |---------------------------|-------------|-----------|-----|
 | 1 Context                 | sonnet | GPT-6.1-Sol | single model, run all phases in order |
-| 2 Format                  | haiku | GPT-6-Luna | ↑ |
+| 2a PR process compliance  | haiku | GPT-6-Luna | ↑ |
+| 2b File format            | haiku | GPT-6-Luna | ↑ |
 | 3 Common errors and tests | sonnet | GPT-6.1-Sol | ↑ |
 | 4 Performance/memory      | sonnet (conditional — see phase 4) | GPT-6.1-Sol | ↑ |
 | 5 Security                | opus | GPT-6-Astra | ↑ |
@@ -81,12 +82,36 @@ Input: PR/branch description, linked ticket, previous review comments, changed f
 Read the ticket read-only through a Jira connector if one is available. If not, use the PR text and ask the user to paste the ticket. Never write to Jira.
 Confirm the PR does what the ticket asks, and nothing else (flag unrelated changes).
 Check whether previous review comments were addressed.
-Output: a short "what the PR does and what it claims"; open concerns from prior rounds; the two flags above.
+Output: a short "what the PR does and what it claims"; open concerns from prior rounds.
 
-### Phase 2 — Format
-Read `rules/review-rules.md`, `repo-notes/<repo>.md` and that repo's CONTRIBUTING. Check only what concerns file format and conventions (header, import order, naming, Jira key and link, commit scope, checkstyle).
-Do NOT restate the rules in findings; reference them by title.
-Check: license header (new files), import order, Jira key in title and commits, Jira link in description, commit scope, checkstyle.
+### Phase 2a — PR process compliance (PR mode only; skip in local mode)
+
+Build the checklist fresh from the repo's real contribution docs listed in `repo-notes/<repo>.md`. Do not copy rules into this playbook; cite the source section for each item.
+
+Gather the mechanical data with one read-only call:
+```
+gh pr view <n> --json title,body,baseRefName,commits,statusCheckRollup,labels,reviews
+```
+
+Check at minimum:
+- Title format and presence of the Jira key (source: each repo's CONTRIBUTING/PR-template/bot config).
+- Description links the issue and describes the change.
+- Base branch matches the repo's expected base (check `repo-notes/<repo>.md`); for a backport, the target is the relevant maintenance branch.
+- Commit messages reference the Jira key and count fits the repo's squash/commit policy.
+- Automatic check status (CI green / pending / failing).
+- Number of approvals vs. what the docs require — report as information only, not a fault of the author.
+- Do NOT flag sign-off (`git commit -s`); it is not enforced in these repos (AGENTS.md).
+
+**Calibrate before flagging**: compare with 3–5 recently merged PRs in the same repo (`gh pr list --state merged --repo <owner/repo>`, read-only). If practice consistently differs from the doc, report "documentation may be outdated", not a violation.
+
+Each item has one of three states: ✅ met · ❌ not met · ❓ cannot be verified (state why: org-level check, CI not visible, etc.).
+
+Only ❌ items also become findings.
+
+### Phase 2b — File format
+Read `rules/review-rules.md` and `repo-notes/<repo>.md` and apply them.
+Do NOT restate the rules in findings; reference them by rule ID.
+Check: license header (new files), import order, naming conventions, checkstyle.
 
 ### Phase 3 — Common errors and tests
 Apply `rules/code-pitfalls.md` to the diff.
@@ -126,9 +151,17 @@ Never restate code that the diff already shows.
 
 1. **Verdict line** with counts: `Needs revision · 🔴 1 · 🟠 2 · 🟡 3 · 🔵 2` (verdicts: Ready to merge / Needs minor changes / Needs revision / Needs discussion)
 2. **TL;DR** (≤ 8 lines, written last, only claims the findings table proves): what the PR does; why it is or is not ready; which findings block merge (with location), or "none"; what could not be checked (tests not run, ticket unavailable, etc.)
-3. **Findings table** sorted by severity, with effort column
-4. **Suggested PR comment** for each finding — in the user's style from `rules/comments-style.md` (short; draft only; never posted)
-5. **Verified / not verified** section
+3. **PR compliance table** (PR mode only): one row per item checked in phase 2a.
+
+   | Rule | Source section | Status |
+   |------|---------------|--------|
+   | … | … | ✅ / ❌ / ❓ |
+
+   Only ❌ rows also appear in the findings table.
+
+4. **Findings table** sorted by severity, with effort column
+5. **Suggested PR comment** for each finding — in the user's style from `rules/comments-style.md` (short; draft only; never posted)
+6. **Verified / not verified** section
 
 New rules learned during the review go to `lessons/lessons-inbox.md`.
 

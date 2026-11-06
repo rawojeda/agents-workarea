@@ -3,14 +3,18 @@
 Covers: pointers to this repo's contributing rules and verified gotchas.
 Read when: before preparing a commit or PR here, or reviewing a change here.
 
-## Source of truth
+## Source of truth for contribution rules
 
-- `wildfly/CONTRIBUTING.md` — points to three docs in `wildfly/docs/src/main/asciidoc/_hacking/`:
-  - `contributing.adoc` (environment, Jira, commit and push, quality and testing)
-  - `pullrequest_standards.adoc` (PR description, commit message, scope of changes)
-  - `github_setup.adoc`
-- `wildfly/.github/wildfly-bot.yml` — what the PR bot checks (it looks for a `WFLY-` Jira link). Read it fresh.
-- Testsuite docs: `wildfly/testsuite/README.md`.
+Where the rules actually live — read these fresh; do not rely on summaries here.
+
+| File | Sections relevant to PR review |
+|------|-------------------------------|
+| `wildfly/CONTRIBUTING.md` | Top-level pointers only; defers entirely to the three adoc files below [VERIFIED — file read] |
+| `wildfly/docs/src/main/asciidoc/_hacking/contributing.adoc` | Environment setup, Jira workflow, commit & push (`git commit -m 'WFLY-XXXX …'`), rebase, quality (checkstyle) [VERIFIED — file read] |
+| `wildfly/docs/src/main/asciidoc/_hacking/pullrequest_standards.adoc` | PR title must include Jira key; description must link the issue; commit messages must reference Jira; squash/commit policy; response to review comments; scope of changes [VERIFIED — file read] |
+| `wildfly/docs/src/main/asciidoc/_hacking/github_setup.adoc` | Git/GitHub setup; not PR-process rules [VERIFIED — file exists] |
+| `wildfly/.github/wildfly-bot.yml` | Bot checks: description must match `https://redhat.atlassian.net/browse/WFLY-\d+`; `skip` pattern `(?i)no\s+(?:jira\|issue)\s+(?:required\|needed)`. Notifies area owners by directory. Read it fresh — it changes as reviewers are added/removed [VERIFIED — file read] |
+| `wildfly/testsuite/README.md` | Testsuite docs [VERIFIED — file exists; contents not read] |
 
 ## Verified facts
 

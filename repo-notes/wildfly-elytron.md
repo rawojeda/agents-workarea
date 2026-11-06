@@ -3,29 +3,38 @@
 Covers: pointers to this repo's contributing rules and verified gotchas.
 Read when: before preparing a commit or PR here, or reviewing a change here.
 
-## Source of truth
+## Source of truth for contribution rules
 
-- `wildfly-elytron/CONTRIBUTING.md` — sections "Contributing Guidelines" (Testing, Pull Request Process), "Code Reviews", "Maintenance Branches", "Legal". Read it fresh; do not rely on a summary.
-- Also in the repo root: `README.md` (build, multi-JDK testing), `Releasing.md`, `SECURITY.md`, `CODEOWNERS`.
-- Checkstyle config: `wildfly-checkstyle/checkstyle.xml` (referenced from the root pom).
+Where the rules actually live — read these fresh; do not rely on summaries here.
+
+| File | Sections relevant to PR review |
+|------|-------------------------------|
+| `wildfly-elytron/CONTRIBUTING.md` | "Pull Request Process" (title/commit format, squash policy, Jira link in description); "Code Reviews" (approval count); "Maintenance Branches" (backport target) [VERIFIED — file read] |
+| `wildfly-elytron/CONTRIBUTING.md` | "Legal" (DCO; sign-off not enforced by a bot — per AGENTS.md, do not flag) [VERIFIED] |
+| `wildfly-elytron/README.md` | Build, multi-JDK testing [VERIFIED — file exists] |
+| `wildfly-checkstyle/checkstyle.xml` | Checkstyle rules (referenced from root pom) [VERIFIED — path exists] |
+
+No bot config file (e.g. `.github/wildfly-bot.yml`) found in this repo. [VERIFIED — `.github/` not listed]
 
 ## Verified facts
 
 | Topic | Fact |
 |-------|------|
-| Default branch | `2.x` (not `main`) |
+| Default branch | `2.x` (not `main`) [VERIFIED] |
 | Remotes | `origin` = user's fork, `upstream` = canonical |
 | Issue key | `ELY` |
-| Wrapper | none (no `mvnw`, no `.mvn/`) |
-| PR template | none in the repo |
+| Jira host | CONTRIBUTING links `issues.redhat.com`; `wildfly-core` and `wildfly` use `redhat.atlassian.net`. Which host current ELY PRs use: [UNVERIFIED — check a recent merged PR] |
+| Wrapper | none (no `mvnw`, no `.mvn/`) [VERIFIED] |
+| PR template | none in the repo [VERIFIED] |
 | Test modules | `tests/base`, `tests/common`, `tests/jdk21` |
 | Messages file | `ELY_Messages.txt` exists at the root (purpose unverified) |
+| Squash policy | CONTRIBUTING "Pull Request Process" §1: squash by default; multiple meaningful commits ok for large changes [VERIFIED — text read] |
+| Approval count | CONTRIBUTING "Code Reviews": at least two WildFly Elytron committers [VERIFIED — text read] |
 
 ## Gotchas
 
-- CONTRIBUTING mentions an old JDK and Maven version. It is stale; read `jdk.min.version` in the root `pom.xml` and see [environment.md](../environment.md).
-- CONTRIBUTING links `issues.redhat.com` for Jira; the other repos use `redhat.atlassian.net`. Which host current PRs use is unverified: check a recent merged PR.
-- CONTRIBUTING states two committer reviews and squash by default. Fixes for a maintenance branch go to that branch first.
+- CONTRIBUTING §"Setting up your Developer Environment" lists JDK 11 and Maven 3.3.9. Both are stale [VERIFIED — text read]; read `jdk.min.version` in the root `pom.xml` and see [environment.md](../environment.md) for actual requirements.
+- CONTRIBUTING states two committer reviews and squash by default. Fixes for a maintenance branch go to that branch first [VERIFIED — text read].
 - Multi-JDK runs need a toolchain entry per JDK; Semeru is not installed here.
 
 ## Before a commit (checklist)
