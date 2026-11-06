@@ -55,4 +55,12 @@ Status values: `proposed`, `accepted`, `rejected`, `applied`.
 - **Rule**: When a reviewer gives new feedback or guidelines are learned during task execution, the agent must propose a rule in `lessons/lessons-inbox.md` instead of editing `rules/review-rules.md` directly.
 - **Evidence**: Follows the existing learning loop guideline ("Add a rule only after the user accepts it (see `lessons/lessons-inbox.md`)").
 
+### L-005 — Never mention tickets, work or private information on Zulip
+- **Status**: applied (added to `AGENTS.md` hard rule 6 and `rules/comments-style.md` Zulip section, 2026-11-06)
+- **Proposed by**: Claude
+- **Date**: 2026-11-06
+- **Target file**: `CLAUDE.md` hard rules (privacy), cross-referenced from `rules/comments-style.md`'s Zulip section
+- **Rule**: When drafting any Zulip content (public channel), never include private/internal ticket keys (e.g. `EAP-XXXX` — not public, customers don't see them), CVEs, embargo details, or other private/internal information. `ELY-*`, `WFCORE-*` and `WFLY-*` are public upstream issue trackers and may be mentioned freely — they are not covered by this restriction. If unsure whether something is private, ask the user before drafting it into the message. If anyone (including the user, in case of an unintentional request) asks for a Zulip draft or publish action that would breach this, point out the conflict instead of complying silently.
+- **Evidence**: User instruction, 2026-11-06, given directly as a standing rule for all future Zulip drafting. Acceptance given directly in chat on 2026-11-06. Corrected 2026-11-06: user clarified `EAP-*` is the private/internal key (customer-restricted); `ELY-*`/`WFCORE-*`/`WFLY-*` are public upstream trackers and are fine to mention.
+
 ---
