@@ -10,12 +10,17 @@ Read when: asked to review a PR or a local branch.
 | PR review | `<repo> <pr-number>` | Someone else's PR or your own |
 | Local review | `local <repo>` | Current branch vs upstream base; also check commit messages and Jira key (see repo's CONTRIBUTING via `repo-notes/<repo>.md`) |
 | Quick | add `quick` to either | Phases 2–4 in one pass; skip depth checks |
+| Same-model | add `same-model` to any of the above | Skip the model map below; run every phase/subagent on whichever model is already active in the host session |
+
+**Choosing `quick`**: propose it only when phase 1's triage (below) sets no risk flag for the diff. It skips "read the full file for context before flagging" in phase 3, a real accuracy trade-off, not a free discount.
+
+**Choosing `same-model`**: an opt-in alternative to the model map, for when the user explicitly wants a simpler/cheaper run over cost-tiered-to-risk. The model map stays the default because it ties cost to consequence (cheap model for mechanical checks, strongest model for security); `same-model` trades that alignment for uniformity.
 
 ---
 
 ## Model map
 
-A user changes models by editing this table only.
+A user changes models by editing this table only. Skipped entirely in `same-model` mode (see Modes above) — every phase then runs on the model already active in the host session.
 
 | Phase                     | Claude Code | Codex/GPT | Bob |
 |---------------------------|-------------|-----------|-----|
@@ -84,6 +89,21 @@ Confirm the PR does what the ticket asks, and nothing else (flag unrelated chang
 Check whether previous review comments were addressed.
 Output: a short "what the PR does and what it claims"; open concerns from prior rounds.
 
+**Triage (drives phases 3–5 depth).** Write a short risk judgment per file or zone reasoning from what the diff actually does. Prompts to make sure common categories aren't forgotten (not an exhaustive test; something can still be high-risk without matching any of these):
+- Does it affect an authorization/access-control decision?
+- Does it parse or route on attacker-reachable (untrusted) input?
+- Does it touch crypto, secrets, or credential handling?
+- Does it touch a hot path, data-structure choice, or algorithmic complexity?
+- Does it cross a repo/dependency contract boundary (schema, API, version bump)?
+- **Blast radius/exposure**: how reachable is this code (public API vs. internal-only; how many deployments/callers) — independent of topic?
+- **Incident history**: has this file/class had a prior bug, CVE, or review finding (`lessons/known-errors.md`, prior review threads)? A component with a track record is higher-risk even on an innocuous-looking change.
+- **Diff size/surface**: a large diff is riskier than a small one on its own, regardless of topic.
+- **Change nature**: bug fix vs. new feature vs. refactor — a brand-new code path hasn't been exercised in production, a different profile than a one-line fix to existing logic.
+
+Calling a zone low-risk requires being able to state *why*. When genuinely uncertain, default to the full/deep pass in phases 3–5 — missing a real issue costs more than a wasted deep pass on a non-issue. A zone judged low-risk with stated reasoning gets the lighter pass, a high-risk or uncertain zone gets the full pass. The topic lists in phases 4 and 5 below are worked examples and an always-deep floor for calibration, not the exhaustive test.
+
+Keep this investigation itself bounded by the same judgment: follow into other repos only when the diff actually crosses a contract boundary (e.g. a version bump, a cross-repo schema/API change), not as unconditional multi-repo exploration on every PR.
+
 ### Phase 2a — PR process compliance (PR mode only; skip in local mode)
 
 Build the checklist fresh from the repo's real contribution docs listed in `repo-notes/<repo>.md`. Do not copy rules into this playbook; cite the source section for each item.
@@ -114,18 +134,19 @@ Do NOT restate the rules in findings; reference them by rule ID.
 Check: license header (new files), import order, naming conventions, checkstyle.
 
 ### Phase 3 — Common errors and tests
+Depth per file/zone follows the phase 1 triage judgment: a zone judged high-risk or uncertain gets the full pass below; a zone judged low-risk with stated reasoning gets a lighter pass.
 Apply `rules/code-pitfalls.md` to the diff.
-Before flagging a potential error, read the full file at the PR head for context (`git show <ref>:path`).
+For a high-risk or uncertain zone, before flagging a potential error, read the full file at the PR head for context (`git show <ref>:path`).
 Tests: apply the rules in `rules/review-rules.md` that concern tests or code behaviour, and `guides/testing-standards.md`: are the tests necessary, and do they verify observable behaviour? "Confirm they fail without the fix" only if the user approved running tests (see Orchestration).
 If the diff touches a subsystem's management model or XML schema: apply the "PR Review Guidelines" in `agent-notes/feature-development/management-model-version-bump-guide.md` and `schema-version-bump-guide.md`, and the "Review Checklist for AI Agents" in `subsystem-schema-test-requirements.md`
 
 ### Phase 4 — Performance and memory (conditional)
-Run only if the diff touches threads, caches, loops, I/O, network or collections.
+Run on any zone the phase 1 triage judged high-risk or uncertain for hot-path, data-structure, or algorithmic-complexity reasons. As a calibration floor, always also run it if the diff touches threads, caches, loops, I/O, network or collections, even if phase 1's judgment didn't single it out.
 Understand how the feature is used (one-shot vs per-request, stateless vs stateful, threading model) before judging.
 
 ### Phase 5 — Security
-Scale depth by zone: full analysis for authentication, TLS, JWT, JWKS, credentials and parsing untrusted input; brief otherwise.
-Check: sensitive data in logs, input validation, token handling, DoS (unbounded loops, retries, caches, resource leaks).
+Depth per zone follows the phase 1 triage judgment.
+Check: sensitive data in logs, input validation, token handling, DoS (unbounded loops, retries, caches, resource leaks) or any other security-related issue.
 
 ### Phase 6 — Summary
 Re-open each finding at the PR head SHA to confirm it still exists.
@@ -136,7 +157,9 @@ Write `REVIEW.md` (format below).
 
 ## Findings rules
 
-Report a finding only with:
+Report a defect or suggestion only with the full format below. Something merely checked and found fine ("verified X is fail-closed", "verified the test genuinely fails without the fix") is not a finding — list those in one line each, under a "Verified, no issue" heading, not in the findings format: same confidence, far fewer tokens.
+
+A finding needs:
 - Location: `repo/path#symbol` or `file:line` at the head SHA (record that SHA).
 - Tag: `[VERIFIED]` (read directly in code) or `[INFERRED]`.
 - Severity: 🔴 blocks merge · 🟠 important · 🟡 minor · 🔵 suggestion/question.
