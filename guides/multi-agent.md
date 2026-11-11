@@ -62,6 +62,8 @@ git -C <repo> worktree add ../worktrees/<repo>/<item> -b <branch> upstream/<base
 
 Separate output folders (e.g. `PR<number>/claude/` and `PR<number>/bob/`), static by default: no builds, no test runs, no worktrees. If tests are needed, the user runs them or approves each step. SNAPSHOT and port rules from the Collisions table above apply.
 
+To compare finished reviews use [guides/playbooks/compare-reviews.md](playbooks/compare-reviews.md).
+
 ## Conflict handling
 
 If two agents edited the same file, stop and tell the user. Do not merge or overwrite silently.

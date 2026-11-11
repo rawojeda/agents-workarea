@@ -54,5 +54,17 @@ check_snapshot bob-session-start.py .bob/hooks/session-start.py
 check_same .claude/skills/feature-study/SKILL.md skills/feature-study/SKILL.md
 check_same .claude/skills/pr-review/SKILL.md skills/pr-review/SKILL.md
 
+check_same .claude/skills/compare-reviews/SKILL.md skills/compare-reviews/SKILL.md
+check_same .agents/skills/compare-reviews/SKILL.md skills/compare-reviews/SKILL.md
+
+EXPECTED="feature-study pr-review compare-reviews"
+for skill in $EXPECTED; do
+    for prefix in .claude/skills .agents/skills agents-workarea/config/skills; do
+        if [ ! -f "$PUB/$prefix/$skill/SKILL.md" ]; then
+            echo "MISSING  $prefix/$skill/SKILL.md"; status=1
+        fi
+    done
+done
+
 [ "$status" -eq 0 ] && echo "all good" || echo "attention needed"
 exit "$status"
