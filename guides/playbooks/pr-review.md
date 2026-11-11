@@ -46,20 +46,9 @@ Each agent writes to its own subfolder: `work-items/<area>/PR<number>/<agent>/`
 | `findings.md` | One section per phase, accumulated by subagents                            |
 | `REVIEW.md` | Final verdict + findings table + suggested PR comments                     |
 
-One writer per file. Do not read another agent's folder until your own `REVIEW.md` is written — independent reviews are the point.
+One writer per file. Until your own `REVIEW.md` is written, do not read, list or open anything in another agent's folder — independent reviews are the point.
 
 Update `INDEX.md` only if a new work item is created for this review (per AGENTS.md).
-
-### Compare mode (optional)
-
-Run it only after at least two agent folders contain a finished `REVIEW.md`, in a new session. Given the folders, produce `PR<number>/COMPARE.md`. Draft only; never posted.
-
-- **TL;DR first** (≤ 3 lines): where the two agree, what only one saw, and whether the verdicts match.
-- **Agreed**: findings both raised.
-- **Only one**: findings only one agent raised. Re-open each one at the head SHA and mark it `[VERIFIED]` or `[UNCONFIRMED]`; never copy it over unchecked.
-- **Disagreements**: same finding with different severity, or different verdicts.
-
-Invoke by pointing to the two folders explicitly.
 
 ---
 
@@ -190,13 +179,11 @@ New rules learned during the review go to `lessons/lessons-inbox.md`.
 
 ---
 
-## Optional: apply fixes (own PRs and local mode only)
-
-After writing the verdict, ask which findings the user wants fixed.
-Apply them on the task branch in the working tree; never commit.
-Report `git status` and `git diff --stat`.
-Never apply fixes to someone else's PR.
-
----
-
 Where things live in the repos: [knowledge/codebase-map.md](../../knowledge/codebase-map.md).
+
+## Finish
+
+Run only after your own `REVIEW.md` is written; until then, never read, list or open another agent's folder.
+List only which sibling folders contain `REVIEW.md`, excluding your own, under `work-items/<area>/PR<number>/` (or the task's work item folder in local mode). Do not read those reviews or other contents.
+If any exist, name the agents with a review and offer `/compare-reviews`; otherwise say the review is finished.
+Never apply fixes or edit repo files. The user decides what to do next.
