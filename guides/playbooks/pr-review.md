@@ -37,7 +37,7 @@ A user changes models by editing this table only. Skipped entirely in `same-mode
 
 ## Output layout
 
-Each agent writes to its own subfolder: `work-items/<area>/PR<number>/<agent>/`
+Each agent writes to its own subfolder: `pr-reviews/<repo>/PR<number>/<agent>/`
 (e.g. `claude/`, `codex/` or `bob/`). For local mode, use the task's existing work item folder with the same `<agent>/` subfolder.
 
 | File | Content                                                                    |
@@ -48,7 +48,7 @@ Each agent writes to its own subfolder: `work-items/<area>/PR<number>/<agent>/`
 
 One writer per file. Until your own `REVIEW.md` is written, do not read, list or open anything in another agent's folder — independent reviews are the point.
 
-Update `INDEX.md` only if a new work item is created for this review (per AGENTS.md).
+PR reviews get no `INDEX.md` row. Local mode uses the task's existing work item and row.
 
 ---
 
@@ -184,6 +184,6 @@ Where things live in the repos: [knowledge/codebase-map.md](../../knowledge/code
 ## Finish
 
 Run only after your own `REVIEW.md` is written; until then, never read, list or open another agent's folder.
-List only which sibling folders contain `REVIEW.md`, excluding your own, under `work-items/<area>/PR<number>/` (or the task's work item folder in local mode). Do not read those reviews or other contents.
+List only which sibling folders contain `REVIEW.md`, excluding your own, under `pr-reviews/<repo>/PR<number>/` (or the task's work item folder in local mode). Do not read those reviews or other contents.
 If any exist, name the agents with a review and offer `/compare-reviews`; otherwise say the review is finished.
 Never apply fixes or edit repo files. The user decides what to do next.

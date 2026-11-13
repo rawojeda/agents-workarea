@@ -13,7 +13,7 @@ Tool-agnostic instructions for every agent working in this workspace (the direct
 3. **Check before committing.** Read the repo's CONTRIBUTING (via `agents-workarea/repo-notes/<repo>.md`) and `agents-workarea/rules/review-rules.md`. Report anything the change violates.
 4. **Do not touch tracked upstream files outside the task.** Never leave untracked helper files, notes or logs inside `wildfly/`, `wildfly-core/` or `wildfly-elytron/`. Notes go in `agents-workarea/`.
 5. **Edit on a task branch in the base clone.** Agents edit directly in the base clones (`wildfly-elytron/`, `wildfly-core/`, `wildfly/`) on a task branch, never on the default branch (`2.x` / `main`). Before the first edit: check `git status` and the current branch; if there are uncommitted changes that are not part of this task, stop and ask. Create the branch from `upstream/<base-branch>` with `git switch -c <TICKET-description>`. Never stash, reset or discard changes without approval.
-6. **Privacy.** `agents-workarea/` is private and has no remote. Do not copy its content into upstream commits, PRs, Jira or chat channels. Never write embargoed vulnerability or private-product details into any file here. **Zulip is public:** never put private/internal ticket keys (e.g. `EAP-*`), CVEs, embargo details, or other private/internal information into a Zulip draft. `ELY-*`, `WFCORE-*` and `WFLY-*` are public upstream issue trackers and may be mentioned freely. If unsure whether something is private, ask the user before drafting it. If asked to draft or publish something to Zulip that would breach this, point out the conflict instead of complying silently.
+6. **Privacy.** `agents-workarea/` is private. Do not copy its content into upstream commits, PRs, Jira or chat channels. Never write embargoed vulnerability, customer or private-product details into any file here. **Zulip is public:** never put private/internal ticket keys (e.g. `EAP-*`), CVEs, embargo details, or other private/internal information into a Zulip draft. `ELY-*`, `WFCORE-*` and `WFLY-*` are public upstream issue trackers and may be mentioned freely. If unsure whether something is private, ask the user before drafting it. If asked to draft or publish something to Zulip that would breach this, point out the conflict instead of complying silently.
 7. **Verify, do not copy.** Versions, JDKs, ports and property names are read from the poms and `agents-workarea/environment.md` at the time they are needed. Do not hardcode them in notes.
 8. **Report uncertainty.** Tag claims in handoffs and reviews as `[VERIFIED]` (checked directly), `[REPORTED]` (someone said it) or `[INFERRED]`.
 9. **Never access `~/git-jboss/private/`.** Do not read, list, search, run commands in, or launch from it, and do not use it as a test directory, unless the user explicitly asks in that message. Use a throwaway directory under `/tmp` for "outside the workspace" tests. Never copy anything from it into upstream commits, PRs, Jira or chat channels.
@@ -30,7 +30,7 @@ wildfly-elytron  ->  wildfly-core  ->  wildfly      (each depends on the one bef
 | `wildfly-core/` | Core runtime, contains the `elytron` subsystem. | read-write on a task branch; one writing agent per repo at a time |
 | `wildfly/` | Full application server. | read-write on a task branch; one writing agent per repo at a time |
 | `worktrees/<repo>/<item>/` | Worktrees for parallel agents editing the same repo. | read-write (exception) |
-| `agents-workarea/` | Private notes, rules, work items. Own local git repo. | read-write |
+| `agents-workarea/` | Private notes, rules, work items. Own git repo. | read-write |
 | `agent-notes/` | Shared team repo. Read-only; do not edit or commit. Start at `agent-notes/INDEX.md`. | read-only |
 | `usefullRepos/` | Third-party reference clones. | read-only |
 
@@ -61,6 +61,7 @@ The wildfly-elytron-worktree/ directory and `usefullRepos/wildfly-mpjwt-wt` are 
 - **Single writer per work item:** the `Owner` named in the file edits it. Other agents append to its "Notes from other agents" section only.
 - **Single writer per repo:** each active work item records its target repository and branch in `HANDOFF.md` and in the `INDEX.md` row (`Repo` and `Branch / worktree`). Only the assigned writer may edit files in that repo. Other agents may read, review or investigate but not edit that repo.
 - Keep the `INDEX.md` work-item row in sync with the handoff.
+- PR reviews and triage live in `agents-workarea/pr-reviews/<repo>/`, outside `work-items/`, without `INDEX.md` rows. Local-mode reviews stay in the task's work item.
 - At the end of a task, the agent leaves changes uncommitted (or proposes commits per hard rule 2) and reports the output of `git status` and `git diff --stat`.
 - Work items and handoffs must not contain customer names, internal Jira keys (e.g. `EAP7-*`), private keys or third-party emails. Use placeholders such as `<customer>`, `<internal-key>`, `<email>`.
 

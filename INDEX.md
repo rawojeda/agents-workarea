@@ -1,6 +1,6 @@
 # agents-workarea — Index
 
-Private, local-only workspace for agent notes and work tracking. Not part of any upstream repo.
+Private workspace for agent notes and work tracking. Not part of any upstream repo.
 
 ## Work items
 
@@ -32,6 +32,8 @@ Status values: `planned`, `active`, `blocked`, `in-review`, `done` (then move to
 | [guides/testing-standards.md](guides/testing-standards.md) | Writing or reviewing tests |
 | [guides/build-and-debug.md](guides/build-and-debug.md) | Building, running tests, debugging |
 | [guides/playbooks/pr-review.md](guides/playbooks/pr-review.md) | Reviewing a PR |
+| [guides/playbooks/compare-reviews.md](guides/playbooks/compare-reviews.md) | Consolidating independent PR or local branch reviews |
+| [guides/playbooks/pr-triage.md](guides/playbooks/pr-triage.md) | Triaging all open PRs of a repo |
 | [guides/playbooks/new-ticket.md](guides/playbooks/new-ticket.md) | Starting a new ticket |
 | [guides/playbooks/feature-study.md](guides/playbooks/feature-study.md) | Studying how a feature works |
 

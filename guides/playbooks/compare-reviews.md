@@ -15,9 +15,9 @@ Read when: asked to run `/compare-reviews` with a repo and PR number or agent fo
 Take two or more agents' `REVIEW.md` files, verify every reported problem against real code, and produce one consolidated `COMPARE.md`.
 Read-only for source code and input reviews: never post, edit agents' folders or apply fixes; a later playbook handles fixes.
 
-Inputs: `<repo> <pr-number>` uses all agent folders containing `REVIEW.md` under `work-items/<area>/PR<number>/`; alternatively accept explicit agent folders for a PR or local branch.
-Confirm they concern the same PR or local branch. If fewer than two reviews exist, say so and stop.
-Write `COMPARE.md` in their common work item folder, outside the agents' folders (agree an output work item if explicit folders have no common one).
+Inputs: `<repo> <pr-number>` uses every subfolder of `pr-reviews/<repo>/PR<number>/` that contains a `REVIEW.md`; alternatively, explicit agent folders for a PR or a local branch.
+Check they concern the same PR or branch by comparing the PR number (or branch name, in local mode) in each `context.md`. If they differ, say so and stop. If fewer than two reviews exist, say so and stop.
+Write `COMPARE.md` in `pr-reviews/<repo>/PR<number>/` (local mode: the task's work item folder), outside the agents' folders. For explicit folders with no common parent, ask the user where to write it; if nobody can answer, use the task's work item folder and say which one you used.
 Single writer: the agent running the comparison writes it and records its name and the verification head SHA.
 
 ## Model map

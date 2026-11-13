@@ -56,8 +56,10 @@ check_same .claude/skills/pr-review/SKILL.md skills/pr-review/SKILL.md
 
 check_same .claude/skills/compare-reviews/SKILL.md skills/compare-reviews/SKILL.md
 check_same .agents/skills/compare-reviews/SKILL.md skills/compare-reviews/SKILL.md
+check_same .claude/skills/pr-triage/SKILL.md skills/pr-triage/SKILL.md
+check_same .agents/skills/pr-triage/SKILL.md skills/pr-triage/SKILL.md
 
-EXPECTED="feature-study pr-review compare-reviews"
+EXPECTED="feature-study pr-review compare-reviews pr-triage"
 for skill in $EXPECTED; do
     for prefix in .claude/skills .agents/skills agents-workarea/config/skills; do
         if [ ! -f "$PUB/$prefix/$skill/SKILL.md" ]; then
