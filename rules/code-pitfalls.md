@@ -21,3 +21,5 @@ New items arrive via `lessons/lessons-inbox.md`; do not invent more.
 
 - [REPORTED] **Sensitive data in logs**: tokens, passwords, private keys, session IDs or PII written to a logger at any level.
 - [REPORTED] **Caches or thread pools without bounds**: unbounded `HashMap`/`ConcurrentHashMap` used as a cache, or thread pools without a size limit, that grow without eviction under load.
+- [REPORTED] **Edge-case validation of inputs**: received values and types not checked for edge cases (boundaries, empty/null, unexpected type) before use.
+- [REPORTED] **Edge-case test coverage**: edge cases not covered well enough by tests, so a later change can break them without anything failing.

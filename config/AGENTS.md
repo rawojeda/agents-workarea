@@ -53,6 +53,7 @@ The wildfly-elytron-worktree/ directory and `usefullRepos/wildfly-mpjwt-wt` are 
 - Read-only reference: never edit, commit or run `git pull` there.
 - Its guides describe steps for the human. Their `git push`, "publish to wildfly-security-incubator" and Zulip steps are never executed by you, only drafted for the user. Their "update as you work" / "living document" instructions do not apply to you.
 - If launched inside `agent-notes/`, these rules still apply; the workspace root is the directory containing `agents-workarea/`.
+- If you can spawn subagents, delegate agent-notes lookups to one on a cheaper model that returns a short answer plus file references (remind it of the hard rules by name); otherwise read INDEX.md and open only the guide you need.
 
 ## Work items
 

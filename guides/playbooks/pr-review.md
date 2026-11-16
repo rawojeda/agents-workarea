@@ -135,7 +135,7 @@ Understand how the feature is used (one-shot vs per-request, stateless vs statef
 
 ### Phase 5 — Security
 Depth per zone follows the phase 1 triage judgment.
-Check: sensitive data in logs, input validation, token handling, DoS (unbounded loops, retries, caches, resource leaks) or any other security-related issue.
+Check: sensitive data in logs, input validation, token handling, DoS (unbounded loops, retries, caches, resource leaks), edge-case validation and test coverage (`rules/code-pitfalls.md` Security) or any other security-related issue.
 
 ### Phase 6 — Summary
 Re-open each finding at the PR head SHA to confirm it still exists.
