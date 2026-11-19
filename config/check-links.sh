@@ -49,11 +49,13 @@ check_same() {
 check_link AGENTS.md agents-workarea/config/AGENTS.md
 check_link CLAUDE.md AGENTS.md
 check_link .claude/settings.local.json ../agents-workarea/config/claude-settings.local.json
+check_link .bob/skills ../.agents/skills
 check_snapshot bob-settings.json .bob/settings.json
 check_snapshot bob-session-start.py .bob/hooks/session-start.py
 check_same .claude/skills/feature-study/SKILL.md skills/feature-study/SKILL.md
+check_same .agents/skills/feature-study/SKILL.md skills/feature-study/SKILL.md
 check_same .claude/skills/pr-review/SKILL.md skills/pr-review/SKILL.md
-
+check_same .agents/skills/pr-review/SKILL.md skills/pr-review/SKILL.md
 check_same .claude/skills/compare-reviews/SKILL.md skills/compare-reviews/SKILL.md
 check_same .agents/skills/compare-reviews/SKILL.md skills/compare-reviews/SKILL.md
 check_same .claude/skills/pr-triage/SKILL.md skills/pr-triage/SKILL.md

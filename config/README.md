@@ -10,11 +10,18 @@ Check the state at any time with `sh agents-workarea/config/check-links.sh` (rea
 
 | Link in `public/` | Points to | Tool |
 |---|---|---|
-| `AGENTS.md` | `agents-workarea/config/AGENTS.md` | Bob, ChatGPT, others (symlink behaviour **unverified** for Bob) |
+| `AGENTS.md` | `agents-workarea/config/AGENTS.md` | Bob (verified: full text loaded in the session), ChatGPT, others |
 | `CLAUDE.md` | `AGENTS.md` | Claude Code (verified: loads full text from any launch directory) |
 | `.claude/settings.local.json` | `../agents-workarea/config/claude-settings.local.json` | Claude Code (verified) |
+| `.bob/skills` | `../.agents/skills` | Bob Skills tab and `/` pickers |
 
 `CLAUDE.md` must hold the full text, not `@AGENTS.md`: an import is not resolved when Claude is launched in a nested repo.
+
+## Skills
+
+- Bob documents only `.bob/skills/` and `~/.bob/skills/`, but it also loads `.agents/skills/` at runtime. The `.bob/skills` link makes them visible in Bob's UI.
+- `$ARGUMENTS` and `argument-hint` in `SKILL.md` are Claude-specific. Bob does not substitute them: give the arguments in plain words.
+- Skills that run `git`/`gh` need Bob's Agent mode (Plan and Ask modes have no `execute_command`).
 
 ## Reference snapshots (NOT linked)
 
@@ -36,6 +43,7 @@ cd ~/git-jboss/public
 ln -s agents-workarea/config/AGENTS.md AGENTS.md
 ln -s AGENTS.md CLAUDE.md
 ln -s ../agents-workarea/config/claude-settings.local.json .claude/settings.local.json
+ln -s ../.agents/skills .bob/skills
 ```
 
 Edit the canonical files in `config/` (an editor that follows the link edits the same file).
