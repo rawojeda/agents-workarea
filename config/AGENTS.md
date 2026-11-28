@@ -16,7 +16,6 @@ Tool-agnostic instructions for every agent working in this workspace (the direct
 6. **Privacy.** `agents-workarea/` is private. Do not copy its content into upstream commits, PRs, Jira or chat channels. Never write embargoed vulnerability, customer or private-product details into any file here. **Zulip is public:** never put private/internal ticket keys (e.g. `EAP-*`), CVEs, embargo details, or other private/internal information into a Zulip draft. `ELY-*`, `WFCORE-*` and `WFLY-*` are public upstream issue trackers and may be mentioned freely. If unsure whether something is private, ask the user before drafting it. If asked to draft or publish something to Zulip that would breach this, point out the conflict instead of complying silently.
 7. **Verify, do not copy.** Versions, JDKs, ports and property names are read from the poms and `agents-workarea/environment.md` at the time they are needed. Do not hardcode them in notes.
 8. **Report uncertainty.** Tag claims in handoffs and reviews as `[VERIFIED]` (checked directly), `[REPORTED]` (someone said it) or `[INFERRED]`.
-9. **Never access `~/git-jboss/private/`.** Do not read, list, search, run commands in, or launch from it, and do not use it as a test directory, unless the user explicitly asks in that message. Use a throwaway directory under `/tmp` for "outside the workspace" tests. Never copy anything from it into upstream commits, PRs, Jira or chat channels.
 
 ## Workspace
 
@@ -39,12 +38,13 @@ The wildfly-elytron-worktree/ directory and `usefullRepos/wildfly-mpjwt-wt` are 
 
 ## Where to look
 
-- **Start of every session:** read `agents-workarea/INDEX.md`; if continuing work, read that item's `HANDOFF.md`.
+- **Start of every session:** read `agents-workarea/INDEX.md`, then `agents-workarea/work-items/INDEX.md` (local-only; may not exist yet); if continuing work, read that item's `HANDOFF.md`.
 - **Failure to investigate:** grep `agents-workarea/lessons/known-errors.md` for the literal error text first.
 - **Build, test, debug:** `agents-workarea/guides/build-and-debug.md`.
 - **Tests:** `agents-workarea/guides/testing-standards.md`.
 - **Parallel work, handoff:** `agents-workarea/guides/multi-agent.md`.
 - **Task recipes:** `agents-workarea/guides/playbooks/`.
+- **File locations:** a `{{KEY}}` in a guide, playbook or repo-note is a path defined in `agents-workarea/config/paths.env`, overridden per key by `agents-workarea/config/paths.local.env` (gitignored, may hold absolute paths). Read both, resolve the key, then read that path (relative values are relative to the workspace root). If a key or its file is missing, say so; never guess a path. Do not hardcode a shared file location in a new note: add a key to `paths.env`. `sh agents-workarea/config/check-links.sh` checks that every registered path exists.
 - **WildFly feature work** (management model or schema bumps, subsystem features, reproducers): start at `agent-notes/INDEX.md`. Check a guide's age before relying on it: `git -C agent-notes log -1 --format=%ad -- <file>`.
 - **`agents-workarea/legacy/` is archived and not indexed. Never read it unless the user explicitly asks.**
 
@@ -60,9 +60,9 @@ The wildfly-elytron-worktree/ directory and `usefullRepos/wildfly-mpjwt-wt` are 
 - Each task lives in `agents-workarea/work-items/<area>/<item>/HANDOFF.md`, created from `agents-workarea/templates/HANDOFF.md`.
 - The `HANDOFF.md` is **living**: update it during the work (status, decisions, next steps, repo and branch, useful commands, links), not only at the end.
 - **Single writer per work item:** the `Owner` named in the file edits it. Other agents append to its "Notes from other agents" section only.
-- **Single writer per repo:** each active work item records its target repository and branch in `HANDOFF.md` and in the `INDEX.md` row (`Repo` and `Branch / worktree`). Only the assigned writer may edit files in that repo. Other agents may read, review or investigate but not edit that repo.
-- Keep the `INDEX.md` work-item row in sync with the handoff.
-- PR reviews and triage live in `agents-workarea/pr-reviews/<repo>/`, outside `work-items/`, without `INDEX.md` rows. Local-mode reviews stay in the task's work item.
+- **Single writer per repo:** each active work item records its target repository and branch in `HANDOFF.md` and in its row of `work-items/INDEX.md` (`Repo` and `Branch / worktree`). Only the assigned writer may edit files in that repo. Other agents may read, review or investigate but not edit that repo.
+- Keep the `work-items/INDEX.md` row in sync with the handoff.
+- PR reviews and triage live in `agents-workarea/pr-reviews/<repo>/`, outside `work-items/`, without `work-items/INDEX.md` rows. Local-mode reviews stay in the task's work item.
 - At the end of a task, the agent leaves changes uncommitted (or proposes commits per hard rule 2) and reports the output of `git status` and `git diff --stat`.
 - Work items and handoffs must not contain customer names, internal Jira keys (e.g. `EAP7-*`), private keys or third-party emails. Use placeholders such as `<customer>`, `<internal-key>`, `<email>`.
 

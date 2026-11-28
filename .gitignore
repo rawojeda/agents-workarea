@@ -15,3 +15,16 @@ work-items/**/reproducer/**/*.keystore
 work-items/**/reproducer/**/*.truststore
 work-items/**/reproducer/**/.env
 work-items/**/reproducer/**/*.env
+
+# personal path overrides (may hold absolute paths of this machine)
+config/paths.local.env
+
+# local-only (playbooks create these folders when they are missing)
+feature-checks/
+work-items/
+pr-reviews/
+knowledge/
+
+# personal files: each user creates theirs from the *.template.md next to them
+rules/comments-style.md
+lessons/lessons-inbox.md

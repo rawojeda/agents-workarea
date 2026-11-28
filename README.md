@@ -32,7 +32,6 @@ Full text in `config/AGENTS.md`. The short version:
   With several commits, they stop after each one.
 - Agents work on a task branch in the repo, never on the default branch.
 - No helper files or notes inside the upstream repos. Notes go here.
-- The private area described in `AGENTS.md` rule 9 is never accessed.
 - No customer names, internal ticket keys, private keys or third-party emails in
   anything stored here. Use placeholders.
 
@@ -40,14 +39,15 @@ Full text in `config/AGENTS.md`. The short version:
 
 | Path | Purpose |
 |------|---------|
-| `INDEX.md` | Table of open work items. Agents read it at the start of a session. |
+| `INDEX.md` | Map of rules, guides and playbooks. Agents read it at the start of a session. |
+| `work-items/INDEX.md` | Table of open work items (local-only, git-ignored). Agents read it after `INDEX.md`. |
 | `work-items/<area>/<item>/HANDOFF.md` | One folder per task, with a living handoff. |
-| `pr-reviews/<repo>/` | PR reviews (`PR<n>/<agent>/`, `COMPARE.md`), `triage/` and `archive/`. Not in `INDEX.md`. |
-| `feature-checks/<proposal-slug>/<agent>/<YYYY-MM-DD_HHMM>/CHECK.md` | Independent feature checks; new folder per run, ignored except `.gitkeep`, no work-item INDEX row. |
+| `pr-reviews/<repo>/` | PR reviews (`PR<n>/<agent>/`, `COMPARE.md`), `triage/` and `archive/`. Not in `work-items/INDEX.md`. |
+| `feature-checks/<proposal-slug>/<agent>/<YYYY-MM-DD_HHMM>/CHECK.md` | Independent feature checks; new folder per run, no work-item INDEX row. |
 | `guides/` | Build and debug, testing standards, multi-agent protocol, enforcement, playbooks. |
 | `guides/playbooks/` | Short recipes per task type (PR review, compare reviews, PR triage, new ticket, feature study). |
-| `rules/` | `review-rules.md` (rules learned), `comments-style.md` (my reply style). |
-| `lessons/` | `known-errors.md` (error -> cause -> fix) and `lessons-inbox.md` (proposals awaiting my decision). |
+| `rules/` | `review-rules.md` (rules learned), `comments-style.md` (my reply style, personal, see "Personal files"). |
+| `lessons/` | `known-errors.md` (error -> cause -> fix) and `lessons-inbox.md` (proposals awaiting my decision, personal, see "Personal files"). |
 | `repo-notes/` | One file per repo: pointer to its CONTRIBUTING plus verified gotchas. |
 | `environment.md` | Verified facts about this machine (JDKs, toolchains, tools). |
 | `templates/` | `HANDOFF.md` template. |
@@ -63,7 +63,7 @@ Full text in `config/AGENTS.md`. The short version:
 2. Start with a short prompt:
 ```
    New task: <ticket or PR>. Follow AGENTS.md. Create the work item and HANDOFF.md
-   under work-items/<area>/<item>/ from the template, add its row to INDEX.md,
+   under work-items/<area>/<item>/ from the template, add its row to work-items/INDEX.md,
    and work on a task branch. Propose the plan before editing anything.
 ```
 3. The agent creates a branch, works, and keeps `HANDOFF.md` up to date during the
@@ -77,7 +77,7 @@ Full text in `config/AGENTS.md`. The short version:
 Tell the new agent:
 
 ```
-Read INDEX.md and the HANDOFF for <item>, then continue.
+Read INDEX.md, work-items/INDEX.md and the HANDOFF for <item>, then continue.
 ```
 
 Only the `Owner` of a handoff edits it. Other agents append to "Notes from other
@@ -94,8 +94,8 @@ Layers, from strongest to weakest (details and known gaps in `guides/enforcement
 2. **Claude Code project settings** (`.claude/settings.local.json`): extra rules,
    effective only when launched from the workspace root.
 3. **Bob guard hook** (`scripts/guard.py`): blocks push and GitHub writes, and, because
-   hooks cannot ask, also commit, rebase and `reset --hard`, plus any command that
-   mentions the private area. Bob hooks can only block or allow, never ask.
+   hooks cannot ask, also commit, rebase and `reset --hard`. Bob hooks can only block
+   or allow, never ask.
 4. **Bob approval list** (`~/.bob/settings/settings.json`): commands not listed
    prompt for approval. Do not choose "always approve" for git or gh commands.
 5. **Text rules** in `AGENTS.md`.
@@ -130,3 +130,9 @@ Not automated yet. Recreate the symlinks from `config/README.md`, then the
 user-level files (`~/.claude/settings.json`, `~/.claude/CLAUDE.md`,
 `~/.bob/settings/settings.json`) by hand, and re-run the tests in
 `scripts/test_guard.py`.
+
+## Personal files (git-ignored)
+
+`rules/comments-style.md` and `lessons/lessons-inbox.md` are personal and not tracked. Create them from the `*.template.md` next to each one. Agents don't create them on their own.
+
+Optional: to build your own comments style from your real GitHub comments, ask an agent to follow `guides/playbooks/comments-style-init.md`. It needs your input (handle, repos, samples) and shows the result for your OK.

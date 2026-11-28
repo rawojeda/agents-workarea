@@ -4,13 +4,16 @@ Private workspace for agent notes and work tracking. Not part of any upstream re
 
 ## Work items
 
-One row per item. Path is `work-items/<area>/<item>/HANDOFF.md`. Update the row when status changes.
-Single writer per repo: the active owner for a given `Repo` has exclusive write access; other agents may read, review or investigate but not edit that repo.
+The table of work items is local-only (git-ignored): `work-items/INDEX.md`. Read it at the start of a session.
+If the file does not exist, no work items have been started yet: create it from the header below when you add the first row.
 
+```
 | Area | Item | Repo | Branch / worktree | Status | Owner | Handoff |
 |------|------|------|-------------------|--------|-------|---------|
-|      |      |      |                   |        |       |         |
+```
 
+One row per item. Path is `work-items/<area>/<item>/HANDOFF.md`. Update the row when status changes.
+Single writer per repo: the active owner for a given `Repo` has exclusive write access; other agents may read, review or investigate but not edit that repo.
 Status values: `planned`, `active`, `blocked`, `in-review`, `done` (then move to `archive/`).
 
 ## Rules and lessons (read before acting)

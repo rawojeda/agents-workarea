@@ -52,7 +52,7 @@ Arguments: `[repo]` (default `wildfly-elytron`), optional `drafts`, `bots`, `all
 
 ## Output
 
-Folder: `pr-reviews/<repo>/triage/` with `TRIAGE.md` and `snapshot.json` (per PR: number, head SHA, updatedAt, status, priority). One writer per run; the file records which agent ran it. Private agenda, never published.
+Folder: `pr-reviews/<repo>/triage/` with `TRIAGE.md` and `snapshot.json` (per PR: number, head SHA, updatedAt, status, priority). Create the folder (`mkdir -p`) if it does not exist. One writer per run; the file records which agent ran it. Private agenda, never published.
 
 `TRIAGE.md`, in this order:
 1. **Header:** `N open · 🔴 a · 🟠 b · 🟡 c · ⏳ d · 🧹 e · ⚪ f` and `Since last run: +new · updated · merged or closed`.
@@ -66,5 +66,5 @@ Folder: `pr-reviews/<repo>/triage/` with `TRIAGE.md` and `snapshot.json` (per PR
 - Priority comes only from the rules above; no PR is 🔴 without a stated reason.
 - Never say the code is correct or incorrect: this is how the PR looks from outside.
 - Tag every claim `[REPORTED]` (author or GitHub says it), `[VERIFIED]` (read directly) or `[INFERRED]`. Missing data is shown as unavailable, never guessed. Required approvals come from the docs or branch protection; if unknown, say so instead of assuming 2.
-- Subagents, if used, get the AGENTS.md hard rules by name (read-only, no git writes, no posting, never access `~/git-jboss/private/`).
+- Subagents, if used, get the AGENTS.md hard rules by name (read-only, no git writes, no posting).
 - No builds, no tests, no checkouts.

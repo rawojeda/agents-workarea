@@ -11,14 +11,14 @@ Read when: starting a work item, handing off, or running agents in parallel.
 | Base repo (`wildfly-elytron`, `wildfly-core`, `wildfly`) | the assigned writer in `HANDOFF.md` (`Repo`/`Branch`) | read-only (read, review, investigate); do not edit |
 | A worktree (if used) | the agent that created it | read-only; ask the user to reassign |
 | `AGENTS.md`, `CLAUDE.md`, `rules/*` | the user | propose in `lessons/lessons-inbox.md` |
-| `INDEX.md` row | the item's Owner | |
+| `work-items/INDEX.md` row | the item's Owner | |
 
 Changing an Owner needs the user's say-so and a line in the HANDOFF.
 
 ## Start
 
-- [ ] Read `INDEX.md`, then the item's `HANDOFF.md` if it exists.
-- [ ] No HANDOFF yet: copy `templates/HANDOFF.md` to `work-items/<area>/<item>/HANDOFF.md`, set Owner, add the `INDEX.md` row (including Repo and Branch).
+- [ ] Read `INDEX.md` and `work-items/INDEX.md` (local-only; may not exist yet), then the item's `HANDOFF.md` if it exists.
+- [ ] No HANDOFF yet: create `work-items/<area>/<item>/` with `mkdir -p` (the folder is local-only and may not exist), copy `templates/HANDOFF.md` to `work-items/<area>/<item>/HANDOFF.md`, set Owner, add the `work-items/INDEX.md` row (including Repo and Branch; create the file with the header from `INDEX.md` if it does not exist).
 - [ ] Check `git status` and the current branch in the target repo. If there are uncommitted changes that are not part of this task, stop and ask.
 - [ ] Create a task branch in the base clone from `upstream/<base-branch>` with `git switch -c <TICKET-description>` (never work on `2.x` / `main`). Record repo, branch, base in the HANDOFF.
 - [ ] (Exception): only if a second agent must edit the same repo in parallel, create a worktree instead (see Worktrees below).
@@ -60,7 +60,7 @@ git -C <repo> worktree add ../worktrees/<repo>/<item> -b <branch> upstream/<base
 
 ## Two agents reviewing the same PR
 
-PR reviews and triage live in `pr-reviews/<repo>/`, outside `work-items/`, without `INDEX.md` rows.
+PR reviews and triage live in `pr-reviews/<repo>/`, outside `work-items/`, without `work-items/INDEX.md` rows.
 
 Separate output folders (e.g. `PR<number>/claude/` and `PR<number>/bob/`), static by default: no builds, no test runs, no worktrees. If tests are needed, the user runs them or approves each step. SNAPSHOT and port rules from the Collisions table above apply.
 

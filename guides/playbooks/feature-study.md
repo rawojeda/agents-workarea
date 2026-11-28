@@ -8,7 +8,7 @@ Read when: asked "how does X work" across one or more repos. Audience: a Java de
 - Studies one feature in 8 phases (0 setup, 1 concept, 2 operations, 3 configuration, 4 code trace, 5 tests, 6 walkthrough, 7 verify); each phase writes its own file.
 - Default pause: stop after phase 1 and ask the user if the concept matches; `full` skips the pause, `stepwise` stops after every phase.
 - Evidence: every code claim cites `repo/path#symbol` with a tag (`[VERIFIED]`, `[REPORTED]`, `[INFERRED]`); read-only; never commit, push or post.
-- Output: `knowledge/<area>/<feature>/` (`README.md`, `01-concept.md` ... `06-walkthrough.md`).
+- Output: `knowledge/<area>/<feature>/` (`README.md`, `01-concept.md` ... `06-walkthrough.md`). `knowledge/` is local-only; create the folder (`mkdir -p`) if it does not exist.
 - Every file starts with its own TL;DR, written last (see Phase files).
 
 Arguments: feature, optional starting point, optional `full` (no pause after phase 1) or `stepwise` (stop after every phase). Default: stop after phase 1.
@@ -44,7 +44,7 @@ Arguments: feature, optional starting point, optional `full` (no pause after pha
 - [ ] **0 Setup** -> `README.md`. Ask at most ONE question, only if feature or area is unclear.
   - Quick search: which of `wildfly-elytron`, `wildfly-core`, `wildfly` really contain the feature. The others are read only for build wiring (poms, JBoss Modules).
   - Record per repo: branch, short SHA, dirty or clean. If a repo is on a task branch with unrelated changes, warn and ask which ref to study.
-  - Look for existing knowledge: `knowledge/`, a previous study folder (update it), and `agent-notes` guides on the topic (`agent-notes/INDEX.md`; Jakarta EE Security / Soteria -> `reproducer-development/jakarta-ee-security-patterns.md`). Reuse, but re-verify.
+  - Look for existing knowledge: `knowledge/`, a previous study folder (update it), and `agent-notes` guides on the topic (`{{AGENT_NOTES_INDEX}}`; Jakarta EE Security / Soteria -> `{{AGENT_NOTES_JAKARTA_EE_SECURITY_PATTERNS}}`). Reuse, but re-verify.
   - Create a work item (`templates/HANDOFF.md`) only if the study spans several sessions.
 - [ ] **1 Concept** -> `01-concept.md`. What it is, the problem it solves, how it works conceptually, mental model in 5 lines, glossary, prerequisites, previous approach or alternatives.
   - WHY IT WAS CREATED: find the introducing commits (`git log --diff-filter=A`, `git log -S<symbol> --reverse`), read their messages and linked PRs (`gh`, GET only). Cite Jira keys only if seen in a commit or PR.

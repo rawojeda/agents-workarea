@@ -15,8 +15,8 @@ See [multi-agent.md](multi-agent.md). Two agents installing the same SNAPSHOT cl
 
 | Property | Defined in |
 |----------|-----------|
-| `version.org.wildfly.security.elytron` | `wildfly-core/pom.xml` |
-| `version.org.wildfly.core` | `wildfly/pom.xml` |
+| `version.org.wildfly.security.elytron` | `{{WILDFLY_CORE_POM}}` |
+| `version.org.wildfly.core` | `{{WILDFLY_POM}}` |
 
 Check the current value and whether it is a SNAPSHOT before relying on a local install.
 
@@ -47,7 +47,7 @@ Elytron specifics (verified in `pom.xml`):
 
 - `wildfly-core` and `wildfly`: `-Djpda` adds a JDWP agent to surefire. The poms set `suspend=y` and a fixed port (read it from the `surefire.jpda.args` property). Surefire then waits for a debugger.
 - `wildfly-elytron`: no `jpda` profile. Unverified alternative: `-Dmaven.surefire.debug`.
-- Debugging a running server, building WildFly from source, or overriding component versions: `agent-notes/reproducer-development/wildfly-development-workflow.md`. Its ports and versions are examples; use your own port (see [multi-agent.md](multi-agent.md)) and read versions from the poms.
+- Debugging a running server, building WildFly from source, or overriding component versions: `{{AGENT_NOTES_WILDFLY_DEVELOPMENT_WORKFLOW}}`. Its ports and versions are examples; use your own port (see [multi-agent.md](multi-agent.md)) and read versions from the poms.
 - **Port collision:** the port is global. Before using it, check it is free (`lsof -i :<port>`), and record it in the work item's HANDOFF.
 
 ## Gotchas

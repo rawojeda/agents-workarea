@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """SessionStart hook (Bob, new tasks only).
 
-Prints a pointer to AGENTS.md and the open rows of the work-items table in
-agents-workarea/INDEX.md. Nothing else: all rules live in AGENTS.md.
+Prints a pointer to AGENTS.md and the open rows of the local work-items table in
+agents-workarea/work-items/INDEX.md. Nothing else: all rules live in AGENTS.md.
 """
 import json
 import os
@@ -14,21 +14,15 @@ except Exception:
     data = {}
 
 root = data.get("cwd") or os.getcwd()
-index = os.path.join(root, "agents-workarea", "INDEX.md")
+index = os.path.join(root, "agents-workarea", "work-items", "INDEX.md")
 
 print("Read AGENTS.md (hard rules) and agents-workarea/INDEX.md before acting.")
 
 open_rows = []
 try:
-    in_table = False
     with open(index, encoding="utf-8") as fh:
         for line in fh:
-            if line.startswith("## Work items"):
-                in_table = True
-                continue
-            if in_table and line.startswith("## "):
-                break
-            if in_table and line.startswith("|"):
+            if line.startswith("|"):
                 cells = [c.strip() for c in line.strip().strip("|").split("|")]
                 # header, separator and empty template rows have no item name
                 if len(cells) >= 7 and cells[1] and cells[0].lower() != "area" \

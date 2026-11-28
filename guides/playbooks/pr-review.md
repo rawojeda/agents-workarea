@@ -39,6 +39,7 @@ A user changes models by editing this table only. Skipped entirely in `same-mode
 
 Each agent writes to its own subfolder: `pr-reviews/<repo>/PR<number>/<agent>/`
 (e.g. `claude/`, `codex/` or `bob/`). For local mode, use the task's existing work item folder with the same `<agent>/` subfolder.
+`pr-reviews/` is local-only and may not exist on a fresh clone: create the folder (`mkdir -p`) before writing.
 
 | File | Content                                                                    |
 |------|----------------------------------------------------------------------------|
@@ -48,7 +49,7 @@ Each agent writes to its own subfolder: `pr-reviews/<repo>/PR<number>/<agent>/`
 
 One writer per file. Until your own `REVIEW.md` is written, do not read, list or open anything in another agent's folder — independent reviews are the point.
 
-PR reviews get no `INDEX.md` row. Local mode uses the task's existing work item and row.
+PR reviews get no `work-items/INDEX.md` row. Local mode uses the task's existing work item and row.
 
 ---
 
@@ -127,7 +128,7 @@ Depth per file/zone follows the phase 1 triage judgment: a zone judged high-risk
 Apply `rules/code-pitfalls.md` to the diff.
 For a high-risk or uncertain zone, before flagging a potential error, read the full file at the PR head for context (`git show <ref>:path`).
 Tests: apply the rules in `rules/review-rules.md` that concern tests or code behaviour, and `guides/testing-standards.md`: are the tests necessary, and do they verify observable behaviour? "Confirm they fail without the fix" only if the user approved running tests (see Orchestration).
-If the diff touches a subsystem's management model or XML schema: apply the "PR Review Guidelines" in `agent-notes/feature-development/management-model-version-bump-guide.md` and `schema-version-bump-guide.md`, and the "Review Checklist for AI Agents" in `subsystem-schema-test-requirements.md`
+If the diff touches a subsystem's management model or XML schema: apply the "PR Review Guidelines" in `{{AGENT_NOTES_MODEL_VERSION_BUMP_GUIDE}}` and `{{AGENT_NOTES_SCHEMA_VERSION_BUMP_GUIDE}}`, and the "Review Checklist for AI Agents" in `{{AGENT_NOTES_SCHEMA_TEST_REQUIREMENTS}}`
 
 ### Phase 4 — Performance and memory (conditional)
 Run on any zone the phase 1 triage judged high-risk or uncertain for hot-path, data-structure, or algorithmic-complexity reasons. As a calibration floor, always also run it if the diff touches threads, caches, loops, I/O, network or collections, even if phase 1's judgment didn't single it out.
@@ -172,10 +173,10 @@ Never restate code that the diff already shows.
    Only ❌ rows also appear in the findings table.
 
 4. **Findings table** sorted by severity, with effort column
-5. **Suggested PR comment** for each finding — in the user's style from `rules/comments-style.md` (short; draft only; never posted)
+5. **Suggested PR comment** for each finding — in the user's style from `rules/comments-style.md` (if missing, use short, direct wording; short; draft only; never posted)
 6. **Verified / not verified** section
 
-New rules learned during the review go to `lessons/lessons-inbox.md`.
+New rules learned during the review go to `lessons/lessons-inbox.md` (if missing: `cp lessons/lessons-inbox.template.md lessons/lessons-inbox.md`).
 
 ---
 

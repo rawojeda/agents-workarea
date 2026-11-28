@@ -35,7 +35,7 @@ Test observable behaviour through the public API. Do not use reflection to read 
 
 ## Subsystem schema tests
 
-Parse/marshal tests for subsystem XML (expression coverage, element ordering, stability levels): `agent-notes/feature-development/subsystem-schema-test-requirements.md`. It adds to the rules above; it does not replace them.
+Parse/marshal tests for subsystem XML (expression coverage, element ordering, stability levels): `{{AGENT_NOTES_SCHEMA_TEST_REQUIREMENTS}}`. It adds to the rules above; it does not replace them.
 
 ## Frameworks (verified: used in `tests/base`)
 

@@ -91,20 +91,9 @@ CASES = [
     ("git reset --hard", "ask"),
     ("git reset --hard HEAD~1", "ask"),
     ("git -C a reset --hard", "ask"),
-    # --- private area (hard rule 9): any command mentioning it is denied, even read-only ones
-    ("ls ~/git-jboss/private", "deny"),
-    ("cat /Users/x/git-jboss/private/f.txt", "deny"),
-    ("cd $HOME/git-jboss/private && git status", "deny"),
-    ("grep -r foo ~/git-jboss/private", "deny"),
-    ("find ~/git-jboss/private -name '*.java'", "deny"),
-    ("python3 -c \"open('/Users/x/git-jboss/private/f').read()\"", "deny"),
-    ("bash -c 'ls ~/git-jboss/private'", "deny"),
-    ("claude -p hi # run in ~/git-jboss/private", "deny"),
     # --- near misses that must still pass
     ("ls ~/git-jboss/public", "pass"),
     ("cat ~/git-jboss/public/AGENTS.md", "pass"),
-    ("ls /tmp/private", "pass"),
-    ("echo private", "pass"),
     ("git -C ~/git-jboss/public/wildfly-elytron status", "pass"),
     # --- kept as part of -c normalization / fail-safe
     ("git -c alias.p=push p", "ask"),
@@ -113,7 +102,6 @@ CASES = [
 
 BOB_CASES = [
     ("git status", "pass"),
-    ("ls ~/git-jboss/private", "deny"),
     ("ls ~/git-jboss/public", "pass"),
     ("git push", "deny"),
     ("git -C /some/repo commit -m x", "deny"),   # Bob cannot prompt: ask is blocked

@@ -17,7 +17,7 @@ Read-only for source code and input reviews: never post, edit agents' folders or
 
 Inputs: `<repo> <pr-number>` uses every subfolder of `pr-reviews/<repo>/PR<number>/` that contains a `REVIEW.md`; alternatively, explicit agent folders for a PR or a local branch.
 Check they concern the same PR or branch by comparing the PR number (or branch name, in local mode) in each `context.md`. If they differ, say so and stop. If fewer than two reviews exist, say so and stop.
-Write `COMPARE.md` in `pr-reviews/<repo>/PR<number>/` (local mode: the task's work item folder), outside the agents' folders. For explicit folders with no common parent, ask the user where to write it; if nobody can answer, use the task's work item folder and say which one you used.
+Write `COMPARE.md` in `pr-reviews/<repo>/PR<number>/` (local mode: the task's work item folder; create the folder with `mkdir -p` if it is missing), outside the agents' folders. For explicit folders with no common parent, ask the user where to write it; if nobody can answer, use the task's work item folder and say which one you used.
 Single writer: the agent running the comparison writes it and records its name and the verification head SHA.
 
 ## Model map

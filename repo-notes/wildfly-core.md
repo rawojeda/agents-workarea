@@ -9,10 +9,10 @@ Where the rules actually live — read these fresh; do not rely on summaries her
 
 | File | Sections relevant to PR review |
 |------|-------------------------------|
-| `wildfly-core/CONTRIBUTING.md` | A short file. Contains: Jira key in PR title and commits (§ "Issues" and PR template). Points to `https://docs.wildfly.org/27/Hacking_On_WildFly.html` for the full contribution guide [VERIFIED — file read]. **The URL contains a hardcoded version (27); the current version may differ — treat as potentially outdated.** |
-| `wildfly-core/.github/PULL_REQUEST_TEMPLATE.md` | Jira link in description required; Jira key in title and commits [VERIFIED — file read] |
-| `wildfly/docs/src/main/asciidoc/_hacking/pullrequest_standards.adoc` | PR title format, commit message format, squash/commit policy, response to review comments [VERIFIED — file read]. wildfly-core's own CONTRIBUTING defers to the WildFly-wide guide; whether every WildFly rule applies to wildfly-core in full is [UNVERIFIED — ask if unsure] |
-| `wildfly/docs/src/main/asciidoc/_hacking/contributing.adoc` | Jira usage, commit and push, rebase instructions [VERIFIED — file read] |
+| `{{WILDFLY_CORE_CONTRIBUTING}}` | A short file. Contains: Jira key in PR title and commits (§ "Issues" and PR template). Points to `https://docs.wildfly.org/27/Hacking_On_WildFly.html` for the full contribution guide [VERIFIED — file read]. **The URL contains a hardcoded version (27); the current version may differ — treat as potentially outdated.** |
+| `{{WILDFLY_CORE_PR_TEMPLATE}}` | Jira link in description required; Jira key in title and commits [VERIFIED — file read] |
+| `{{WILDFLY_PULLREQUEST_STANDARDS}}` | PR title format, commit message format, squash/commit policy, response to review comments [VERIFIED — file read]. wildfly-core's own CONTRIBUTING defers to the WildFly-wide guide; whether every WildFly rule applies to wildfly-core in full is [UNVERIFIED — ask if unsure] |
+| `{{WILDFLY_HACKING_CONTRIBUTING}}` | Jira usage, commit and push, rebase instructions [VERIFIED — file read] |
 
 No `.github/wildfly-bot.yml` in wildfly-core. [VERIFIED — `.github/` listed, no bot yml] Approval count and squash enforcement: not stated in wildfly-core's own files; defer to WildFly-wide docs [UNVERIFIED for wildfly-core specifically].
 
@@ -32,7 +32,7 @@ No `.github/wildfly-bot.yml` in wildfly-core. [VERIFIED — `.github/` listed, n
 ## Gotchas
 
 - Testing an Elytron change here needs the Elytron SNAPSHOT installed and the version property pointing at it. See [guides/build-and-debug.md](../guides/build-and-debug.md).
-- Changing the management model usually touches schema and subsystem tests; see `agent-notes/INDEX.md` for the team's feature guides.
+- Changing the management model usually touches schema and subsystem tests; see `{{AGENT_NOTES_INDEX}}` for the team's feature guides.
 
 ## Before a commit (checklist)
 

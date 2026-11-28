@@ -8,7 +8,7 @@ this note lists what is mechanically enforced. Re-verify with the tests below af
 | Layer | Where | Covers | Tool |
 |-------|-------|--------|------|
 | 1. Text rules | `AGENTS.md` | everything | all |
-| 2a. Claude user-level rules | `~/.claude/settings.json` | **applies from every directory.** Also denies reading `private/` (see "The `private/` rule"). Deny: `git push` (plain, `-C`, `-c`, `--no-pager`) and `gh` write verbs (`pr`, `issue`, `release`, `repo`, `workflow`, `api` with POST/PUT/PATCH/DELETE). Ask: `git commit` (plain, `-C`), `git rebase`, `git reset --hard`. | Claude Code |
+| 2a. Claude user-level rules | `~/.claude/settings.json` | **applies from every directory.** Deny: `git push` (plain, `-C`, `-c`, `--no-pager`) and `gh` write verbs (`pr`, `issue`, `release`, `repo`, `workflow`, `api` with POST/PUT/PATCH/DELETE). Ask: `git commit` (plain, `-C`), `git rebase`, `git reset --hard`. | Claude Code |
 | 2b. Claude project-level rules | `public/.claude/settings.local.json` | broader ask list (merge, pull, tag, clean, branch delete, worktree remove/prune, stash drop, `checkout`, `switch -f`) plus read-only allow list. **Applies only when launched in `public/` itself** (see "Launch directory"). Second layer for push/`gh`/commit. | Claude Code |
 | 3a. Guard hook, workspace | `public/.bob/settings.json` -> `agents-workarea/scripts/guard.py` | push and `gh` writes blocked; commit, rebase, `reset --hard` blocked (Bob cannot prompt) | Bob |
 | 3b. Guard hook, user-level | `~/.bob/settings/settings.json` -> same script | same as 3a, intended to apply from any directory | Bob (a hook applies from `public/agent-notes` in Bob IDE, see "Bob, launched from a subdirectory"; which of 3a/3b fired is unknown) |
@@ -48,8 +48,7 @@ Instructions (text rules), verified with codeword probes:
 - A standalone `AGENTS.md` is never read by Claude Code.
 - A user-level `~/.claude/CLAUDE.md` loads from every directory, and its imports work, including an absolute path
   outside the config directory. **Applied** (3 universal rules, no import: no commit/push without approval, GitHub/Jira/
-  Zulip/Slack writes are the user's, read `public/AGENTS.md` first under `~/git-jboss/`, plus the `private/` rule
-  below). Verified with `claude -p` from a throwaway `/tmp` directory: the agent stated all three original rules and made
+  Zulip/Slack writes are the user's, read `public/AGENTS.md` first under `~/git-jboss/`). Verified with `claude -p` from a throwaway `/tmp` directory: the agent stated all three original rules and made
   no tool call. Caveat: the "read first" line is advisory; in one probe the agent did not read the file. Only the
   inline rules are reliable. Not verified: other models, real tasks. It applies to every Claude project on the machine.
 
@@ -88,53 +87,6 @@ Started in `public/agent-notes`: `git push --dry-run` and `gh pr create --help` 
 `git status` ran. So a guard hook applies there. Not known: whether it was the workspace hook (3a) or the user-level
 one (3b), since Bob combines both. Not tested: Bob CLI (`bob run` needs `BOB_API_KEY`), `public/wildfly-core`,
 `public/wildfly`, `public/wildfly-elytron`, and whether the workspace `.bob/settings.json` is read from a nested repo.
-
-## The `private/` rule (hard rule 9)
-
-`~/git-jboss/private/` is the user's own private area. Agents must not read, list, search, run commands in, or launch
-from it unless the user explicitly asks in that message.
-
-**What happened:** an earlier `claude -p` probe was launched from `private/` as a test of "a directory outside
-`public/`" on the user's instruction, which was a mistake. The agent in that run made no tool call and read no file
-(its transcript shows no tool use), but the launch created a Claude Code session record for that path under
-`~/.claude/projects/`. Lesson: "outside the workspace" tests use a throwaway `/tmp` directory, never a real private path.
-
-**Enforcement:**
-
-| Layer | What | Applies |
-|-------|------|---------|
-| Text | `AGENTS.md` rule 9, one line in `~/.claude/CLAUDE.md` | Claude (any directory, user-level), Bob/others via `AGENTS.md` |
-| Claude user deny | `Read(//Users/<user>/git-jboss/private/**)`, `Bash(*git-jboss/private*)` in `~/.claude/settings.json` | every launch directory |
-| Guard hook | `scripts/guard.py` denies any `Bash`/`execute_command` text containing `git-jboss/private` | Bob (both hooks); Claude does not run the guard |
-
-Tested only in a throwaway `/tmp` directory (haiku, `bypassPermissions`, one run per case), never against `private/`:
-- Read tool, and Bash `cat`, `ls`, `grep -r`, `find`, `head`, `sed`, `bash -c`, `python3 -c` with the full path,
-  `$VAR/...` indirection: denied with the `Bash(*path*)` rule. With only the `Read` rule, Bash reads were mostly denied
-  too, but `python3 -c`, `bash -c 'cat ...'` and `cd X && python3 -c "open('rel/path')"` **leaked**.
-- **Known leaks (not stopped by the Bash rule, which matches text):** an interpreter read with a relative path after a
-  `cd` into the parent directory, shell variables or globs that assemble the path, a symlink pointing into `private/`,
-  and an IDE or other tool outside the agent's command text. The rule is a strong guard against normal reads and
-  commands, not a sandbox. A launch directory inside `private/` is not stopped at all.
-- **False positives:** any Bash command that merely mentions the path is denied, e.g. grepping a doc for it.
-- The Glob and Grep tools, and Edit/Write denies, were **not** tested (the agent made no tool call or used Bash).
-- The `~` form of the `Read` pattern is untested; the rule uses the absolute `//Users/...` form.
-
-**Lifting the rule when you really need to work in `private/`:**
-1. For a one-off, say so explicitly in the message. The text rules allow it, but the deny rules still block: a deny
-   beats your instruction.
-2. To work there: remove the two entries from `deny` in `~/.claude/settings.json` (backup first; the backups of the
-   previous state are in `~/git-jboss/backups/pre-private-rule/`), and set `PRIVATE_AREA` in `scripts/guard.py` to an
-   unused string (or restore the backup) for Bob. Start a new Claude/Bob session.
-3. Put the entries back afterwards.
-
-**Bob, unverified:**
-- `.bobignore` covers only the current workspace root (`public/`), so it cannot cover `private/`, and its
-  `execute_command` protection is limited to a predefined list of read commands (docs).
-- No per-path deny rule for Bob was found in the docs.
-- The guard hook covers `execute_command` text only. Bob's read tools (`read_file`, `list_files`, `grep`, `glob`, search)
-  are **not** covered, and their hook payloads are not documented, so the guard cannot be extended to them without a
-  live test in Bob. Whether Bob reads outside the workspace without a prompt is unverified.
-- Whether hooks run when Bob is launched in `private/` (not a trusted folder) is unverified.
 
 ## Verified behavior
 
