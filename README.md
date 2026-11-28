@@ -43,6 +43,7 @@ Full text in `config/AGENTS.md`. The short version:
 | `INDEX.md` | Table of open work items. Agents read it at the start of a session. |
 | `work-items/<area>/<item>/HANDOFF.md` | One folder per task, with a living handoff. |
 | `pr-reviews/<repo>/` | PR reviews (`PR<n>/<agent>/`, `COMPARE.md`), `triage/` and `archive/`. Not in `INDEX.md`. |
+| `feature-checks/<proposal-slug>/<agent>/<YYYY-MM-DD_HHMM>/CHECK.md` | Independent feature checks; new folder per run, ignored except `.gitkeep`, no work-item INDEX row. |
 | `guides/` | Build and debug, testing standards, multi-agent protocol, enforcement, playbooks. |
 | `guides/playbooks/` | Short recipes per task type (PR review, compare reviews, PR triage, new ticket, feature study). |
 | `rules/` | `review-rules.md` (rules learned), `comments-style.md` (my reply style). |

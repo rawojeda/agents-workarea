@@ -60,8 +60,10 @@ check_same .claude/skills/compare-reviews/SKILL.md skills/compare-reviews/SKILL.
 check_same .agents/skills/compare-reviews/SKILL.md skills/compare-reviews/SKILL.md
 check_same .claude/skills/pr-triage/SKILL.md skills/pr-triage/SKILL.md
 check_same .agents/skills/pr-triage/SKILL.md skills/pr-triage/SKILL.md
+check_same .claude/skills/feature-check/SKILL.md skills/feature-check/SKILL.md
+check_same .agents/skills/feature-check/SKILL.md skills/feature-check/SKILL.md
 
-EXPECTED="feature-study pr-review compare-reviews pr-triage"
+EXPECTED="feature-study pr-review compare-reviews pr-triage feature-check"
 for skill in $EXPECTED; do
     for prefix in .claude/skills .agents/skills agents-workarea/config/skills; do
         if [ ! -f "$PUB/$prefix/$skill/SKILL.md" ]; then
@@ -69,6 +71,50 @@ for skill in $EXPECTED; do
         fi
     done
 done
+
+# Reports are local-only, even if a file was force-added despite .gitignore.
+if tracked_checks=$(git -C "$PUB/agents-workarea" ls-files -- feature-checks/ 2>/dev/null); then
+    tracked_checks=$(printf '%s\n' "$tracked_checks" | sed '/^feature-checks\/\.gitkeep$/d; /^$/d')
+    if [ -n "$tracked_checks" ]; then
+        printf 'TRACKED  feature-check reports must remain local:\n%s\n' "$tracked_checks"
+        status=1
+    else
+        echo "OK       feature-checks/ has no tracked reports (only .gitkeep allowed)"
+    fi
+else
+    echo "ERROR    cannot inspect tracked feature-checks/ files"
+    status=1
+fi
+
+# Registered paths (config/paths.env, overridden per key by config/paths.local.env) must exist.
+# Relative values are relative to public/. Keys are read as KEY=value lines; nothing is expanded or executed.
+resolve_key() {
+    v=""
+    for f in "$CFG/paths.env" "$CFG/paths.local.env"; do
+        [ -f "$f" ] || continue
+        l=$(grep "^$1=" "$f" | tail -n 1)
+        [ -n "$l" ] && v=${l#*=}
+    done
+    printf '%s' "$v"
+}
+if [ -f "$CFG/paths.env" ]; then
+    for key in $(grep -h '^[A-Z][A-Z0-9_]*=' "$CFG/paths.env" "$CFG/paths.local.env" 2>/dev/null | cut -d= -f1 | sort -u); do
+        val=$(resolve_key "$key")
+        case "$val" in
+            /*) full=$val ;;
+            *) full="$PUB/$val" ;;
+        esac
+        if [ -z "$val" ]; then
+            echo "EMPTY    $key has no value"; status=1
+        elif [ -e "$full" ]; then
+            echo "OK       $key -> $val"
+        else
+            echo "MISSING  $key -> $val (set it in config/paths.local.env or clone the repo)"; status=1
+        fi
+    done
+else
+    echo "MISSING  config/paths.env"; status=1
+fi
 
 [ "$status" -eq 0 ] && echo "all good" || echo "attention needed"
 exit "$status"
